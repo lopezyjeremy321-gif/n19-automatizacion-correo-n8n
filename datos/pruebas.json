@@ -1,0 +1,40 @@
+{
+ "pp16": {
+  "url": "https://pp16-triaje-correo.vercel.app",
+  "repo": "https://github.com/lopezyjeremy321-gif/pp16-triaje-correo",
+  "correos_demo": 150,
+  "borradores": 115,
+  "intentos_sin_aprobacion": 115,
+  "bloqueados": 115,
+  "enviados_sin_aprobacion": 0,
+  "enviados_tras_editar": 0,
+  "min_manual": 375,
+  "min_triaje": 64,
+  "ciega_offline": {
+   "n": 30,
+   "correct": 7,
+   "to_human": 21,
+   "wrong": 2
+  },
+  "ciega_claude": {
+   "n": 30,
+   "correct": 30,
+   "to_human": 0,
+   "wrong": 0
+  },
+  "modelo_claude": "claude-opus-5-5"
+ },
+ "pp19": {
+  "url": "https://pp19-zapier-a-n8n.vercel.app",
+  "repo": "https://github.com/lopezyjeremy321-gif/pp19-zapier-a-n8n",
+  "flujos_n8n_ok": 12,
+  "flujos_n8n_total": 12,
+  "n8n_version": "3.4.1",
+  "logica_ok": 13,
+  "logica_total": 13,
+  "rechazo_bloquea_envio": true,
+  "alerta_de_error": true,
+  "scripts_ok": 8,
+  "scripts_total": 8
+ }
+}

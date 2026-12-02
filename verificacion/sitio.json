@@ -1,0 +1,69 @@
+{
+ "axe": {
+  "/email-automation/ light": [],
+  "/es/automatizacion-de-correo/ light": [],
+  "/email-automation/ dark": [],
+  "/es/automatizacion-de-correo/ dark": []
+ },
+ "movil_sin_scroll_horizontal /email-automation/": true,
+ "movil_sin_scroll_horizontal /es/automatizacion-de-correo/": true,
+ "movil_sin_scroll_horizontal /": true,
+ "movil_sin_scroll_horizontal /es/": true,
+ "calculadora": {
+  "inicial": {
+   "horas": "91.1 h",
+   "tiempo": "US$911",
+   "plataforma": "US$96",
+   "neto": "US$856",
+   "recuperacion": "1.8 meses",
+   "periodo": "US$8,776",
+   "veredicto": "conviene",
+   "titulo": "Conviene"
+  },
+  "caso1": {
+   "horas": "45.5 h",
+   "tiempo": "US$364",
+   "plataforma": "US$41",
+   "neto": "US$155",
+   "recuperacion": "9.7 meses",
+   "periodo": "US$364",
+   "veredicto": "dudoso",
+   "titulo": "Dudoso"
+  },
+  "caso2": {
+   "horas": "0 h",
+   "tiempo": "US$0",
+   "plataforma": "US$32",
+   "neto": "−US$118",
+   "recuperacion": "—",
+   "periodo": "−US$2,316",
+   "veredicto": "no",
+   "titulo": "No lo haga"
+  },
+  "en_inicial": {
+   "horas": "91.1 h",
+   "tiempo": "US$911",
+   "plataforma": "US$96",
+   "neto": "US$856",
+   "recuperacion": "1.8 months",
+   "periodo": "US$8,776",
+   "veredicto": "conviene",
+   "titulo": "Worth it"
+  }
+ },
+ "estaciones": 5,
+ "compuerta": "115/115",
+ "archivos": {
+  "CONTRATO.md": true,
+  "RUNBOOK-ENDURECIMIENTO-VPS.md": true,
+  "NOTA-DE-DATOS.md": true,
+  "RETAINER.md": true,
+  "PROPUESTA-PLANTILLA.md": true
+ },
+ "enlaces": {
+  "pp16": 1,
+  "pp19": 1
+ },
+ "errores_js": [],
+ "axe_total": 0
+}

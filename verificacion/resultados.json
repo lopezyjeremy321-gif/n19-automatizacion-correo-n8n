@@ -1,0 +1,123 @@
+{
+ "fecha": "2026-12-02",
+ "calculadora": {
+  "por_defecto": {
+   "pagina": {
+    "horas": "91.1 h",
+    "tiempo": "US$911",
+    "plataforma": "US$96",
+    "neto": "US$856",
+    "recuperacion": "1.8 meses",
+    "periodo": "US$8,776",
+    "veredicto": "conviene",
+    "titulo": "Conviene"
+   },
+   "python": {
+    "horas_mes": 91.08,
+    "ahorro_tiempo_mes": 910.8,
+    "ahorro_plataforma_mes": 95.5,
+    "ahorro_bruto_mes": 1006.3,
+    "neto_mes": 856.3,
+    "recuperacion_meses": 1.75,
+    "total_periodo": 8775.6,
+    "meses": 12,
+    "veredicto": "conviene"
+   }
+  },
+  "caso_inmobiliaria_60_correos": {
+   "entrada": {
+    "correos_dia": 60,
+    "costo_hora": 8,
+    "factura_saas": 49,
+    "retainer": 250,
+    "implementacion": 1500
+   },
+   "pagina": {
+    "horas": "45.5 h",
+    "tiempo": "US$364",
+    "plataforma": "US$41",
+    "neto": "US$155",
+    "recuperacion": "9.7 meses",
+    "periodo": "US$364",
+    "veredicto": "dudoso",
+    "titulo": "Dudoso"
+   },
+   "python": {
+    "horas_mes": 45.54,
+    "ahorro_tiempo_mes": 364.32,
+    "ahorro_plataforma_mes": 41.0,
+    "ahorro_bruto_mes": 405.32,
+    "neto_mes": 155.32,
+    "recuperacion_meses": 9.66,
+    "total_periodo": 363.84,
+    "meses": 12,
+    "veredicto": "dudoso"
+   }
+  },
+  "caso_solo_migracion_factura_baja": {
+   "entrada": {
+    "correos_dia": 0,
+    "factura_saas": 40,
+    "retainer": 150,
+    "implementacion": 900
+   },
+   "pagina": {
+    "horas": "0 h",
+    "tiempo": "US$0",
+    "plataforma": "US$32",
+    "neto": "−US$118",
+    "recuperacion": "—",
+    "periodo": "−US$2,316",
+    "veredicto": "no",
+    "titulo": "No lo haga"
+   },
+   "python": {
+    "horas_mes": 0.0,
+    "ahorro_tiempo_mes": 0.0,
+    "ahorro_plataforma_mes": 32.0,
+    "ahorro_bruto_mes": 32.0,
+    "neto_mes": -118.0,
+    "recuperacion_meses": null,
+    "total_periodo": -2316.0,
+    "meses": 12,
+    "veredicto": "no"
+   }
+  }
+ },
+ "cabecera": {
+  "estaciones": 5,
+  "compuerta": "115/115"
+ },
+ "documentos": {
+  "CONTRATO.md": true,
+  "RUNBOOK-ENDURECIMIENTO-VPS.md": true,
+  "NOTA-DE-DATOS.md": true,
+  "RETAINER.md": true,
+  "PROPUESTA-PLANTILLA.md": true
+ },
+ "enlaces_a_pruebas": {
+  "pp16": 1,
+  "pp19": 1
+ },
+ "axe_violaciones_total": 0,
+ "paginas_x_modos": 4,
+ "errores_js": 0,
+ "movil_sin_scroll_horizontal": true,
+ "pruebas": {
+  "ejecutadas": 11,
+  "ok": true,
+  "saltadas": 0
+ },
+ "criterios": {
+  "calculadora_por_defecto_igual_que_python": true,
+  "calculadora_usada_caso1_igual_que_python": true,
+  "calculadora_dice_no_cuando_no_conviene": true,
+  "cabecera_5_estaciones_con_compuerta": true,
+  "enlaza_pp16_y_pp19": true,
+  "documentos_servidos": true,
+  "axe_0": true,
+  "movil_ok": true,
+  "sin_errores_js": true,
+  "pruebas_ok": true
+ }
+}

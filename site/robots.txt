@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://n19-automatizacion-correo-n8n.vercel.app/sitemap.xml

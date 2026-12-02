@@ -1,0 +1,71 @@
+/* N19 · Correo + n8n autoalojado. Identidad «la compuerta»: papel de sobre, tinta azul noche y una compuerta salmón que nada cruza sin aprobación. Tokens en 3 capas. */
+@font-face{font-family:"Funnel Display";font-weight:700;font-display:swap;src:url(/fonts/FunnelDisplay-700.woff2) format("woff2")}
+@font-face{font-family:"Familjen Grotesk";font-weight:400;font-display:swap;src:url(/fonts/FamiljenGrotesk-400.woff2) format("woff2")}
+@font-face{font-family:"Familjen Grotesk";font-weight:700;font-display:swap;src:url(/fonts/FamiljenGrotesk-700.woff2) format("woff2")}
+@font-face{font-family:"Spline Sans Mono";font-weight:500;font-display:swap;src:url(/fonts/SplineSansMono-500.woff2) format("woff2")}
+/* Capa 1 · primitivos */
+:root{--paper-50:#f6f3ec;--paper-0:#fffdf8;--paper-100:#ece6da;--paper-300:#d6cdbb;--ink-950:#17202a;--ink-600:#4a5360;
+--navy-950:#141c30;--navy-900:#1b2540;--navy-700:#33406a;--salmon-300:#ffb3a1;--salmon-200:#ffcfc3;--mint-300:#8fe3b4;--vermilion-700:#a12f1b;--green-700:#1f6b45;--amber-800:#7a4f00;
+--night-950:#0f1420;--night-900:#161d2c;--night-800:#1f2839;--night-600:#3a465c;
+/* Capa 2 · semántica */
+--bg:var(--paper-50);--surface:var(--paper-0);--surface-2:var(--paper-100);--line:var(--paper-300);--text:var(--ink-950);--muted:var(--ink-600);--link:var(--vermilion-700);--focus:var(--vermilion-700);
+--ok:var(--green-700);--warn:var(--amber-800);--bad:var(--vermilion-700);
+--hero-bg:var(--navy-950);--hero-text:#eef1f7;--hero-muted:#b9c3d6;--gate:var(--salmon-300);--pass:var(--mint-300);--station:var(--navy-900);--station-line:var(--navy-700);
+/* Capa 3 · componentes */
+--radius:12px;--wrap:1140px;--btn-bg:var(--salmon-300);--btn-text:var(--navy-950);--badge-demo:var(--paper-100);--badge-text:var(--ink-950)}
+@media (prefers-color-scheme:dark){:root{--bg:var(--night-950);--surface:var(--night-900);--surface-2:var(--night-800);--line:var(--night-600);--text:#ebeef4;--muted:#b6bfcf;--link:#ff9f87;--focus:var(--salmon-300);
+--ok:var(--mint-300);--warn:#ffd27a;--bad:#ff9f87;--hero-bg:#0b1120;--badge-demo:var(--night-800);--badge-text:#ebeef4}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:18px/1.6 "Familjen Grotesk",system-ui,sans-serif}
+a{color:var(--link)}h1,h2,h3{font-family:"Funnel Display","Familjen Grotesk",sans-serif;font-weight:700;line-height:1.08;margin:0 0 .45em;letter-spacing:-.01em}h2{font-size:clamp(1.7rem,3.2vw,2.4rem)}h3{font-size:1.3rem}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0}.skip:focus{left:16px;top:12px;z-index:9;background:var(--surface);color:var(--text);padding:10px 14px;border-radius:8px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 16px}section{padding:44px 0;border-top:1px solid var(--line)}.lead{max-width:70ch;color:var(--muted)}
+.mono,.tag,.kicker,.ruta .n,.badge{font-family:"Spline Sans Mono",ui-monospace,monospace;font-weight:500}
+/* Hallmark: la ruta real de un correo, con cifras de PP16 y PP19; la compuerta de aprobación en salmón */
+.hallmark{background:var(--hero-bg);color:var(--hero-text)}.hallmark a{color:var(--hero-text)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:var(--wrap);margin:0 auto;padding:22px 16px 0}.tag{font-size:.85rem}
+.hero{max-width:var(--wrap);margin:0 auto;padding:28px 16px 48px}.kicker{color:var(--gate);font-size:.9rem;margin:0 0 12px}
+.hero h1{font-size:clamp(2.1rem,4.8vw,3.5rem);max-width:21ch}.hero>p{color:var(--hero-muted);max-width:64ch}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.ruta-h{font-size:1.2rem;margin:36px 0 12px;color:var(--hero-text)}
+.ruta{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:paso}
+.ruta li{position:relative;background:var(--station);border:1px solid var(--station-line);border-radius:10px;padding:14px 12px 12px;display:flex;flex-direction:column;gap:4px}
+.ruta li::after{content:"";position:absolute;top:50%;right:-15px;width:16px;height:2px;background:var(--station-line)}.ruta li:last-child::after{display:none}
+.ruta .n{font-size:1.55rem;color:var(--pass);line-height:1.1}.ruta .l{font-size:.9rem;color:var(--hero-text);line-height:1.3}.ruta .src{font-size:.76rem;color:var(--hero-muted)}
+.ruta li.gate{border:2px solid var(--gate);box-shadow:0 0 0 4px var(--station),0 0 0 6px var(--gate)}.ruta li.gate .n{color:var(--gate)}
+@media (max-width:900px){.ruta{grid-template-columns:1fr}.ruta li::after{top:auto;bottom:-15px;right:auto;left:24px;width:2px;height:16px}}
+.cta{display:inline-block;background:var(--btn-bg);color:var(--btn-text);font-weight:700;text-decoration:none;padding:12px 18px;border-radius:8px;border:0;font-size:1rem;cursor:pointer;font-family:inherit}
+.hallmark .cta{color:var(--btn-text)}.cta.sec{background:transparent;color:inherit;border:1px solid currentColor}.hallmark .cta.sec{color:var(--hero-text)}
+main .cta{background:var(--text);color:var(--bg)}
+/* Fases */
+.fases{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;list-style:none;padding:0;margin:0}
+.fases li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}.fases h3{margin-bottom:.3em}.fases p{margin:0;color:var(--muted)}
+/* Pruebas */
+.pruebas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.prueba{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}.prueba ul{padding-left:20px;margin:0 0 10px}.prueba li{margin-bottom:4px}
+.honesto{border-left:4px solid var(--warn);background:var(--surface);padding:10px 14px;max-width:80ch;margin-top:16px}
+/* Calculadora */
+.calc{display:grid;grid-template-columns:1.35fr 1fr;gap:26px;align-items:start}@media (max-width:860px){.calc{grid-template-columns:1fr}}
+.form-calc{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}@media (max-width:560px){.form-calc{grid-template-columns:1fr}}
+.form-calc fieldset{grid-column:1/-1;border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px 14px;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+@media (max-width:560px){.form-calc fieldset{grid-template-columns:1fr}}
+.form-calc legend{font-weight:700;padding:0 6px}.campo{display:flex;flex-direction:column;gap:4px}.campo label{font-weight:700;line-height:1.3}
+.campo .hint{font-size:.82rem;color:var(--muted);margin:0;line-height:1.35}
+.badge{display:inline-block;font-size:.72rem;padding:1px 7px;border-radius:99px;background:var(--badge-demo);color:var(--badge-text);border:1px solid var(--line);margin-left:6px;vertical-align:middle;white-space:nowrap}
+.badge.b-demo{border-style:dashed}.badge.b-medido{border-color:var(--ok)}
+input,select{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--muted);border-radius:8px;padding:8px 10px;width:100%}
+.form-calc .cta{grid-column:1/-1;justify-self:start}
+.salida{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;position:sticky;top:12px}
+.salida dl{margin:0;display:grid;gap:8px}.salida dl div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.salida dt{color:var(--muted)}.salida dd{margin:0;font-weight:700;font-family:"Spline Sans Mono",monospace}.salida .neto dd{font-size:1.4rem}
+.veredicto{margin-top:14px;border-radius:10px;padding:12px 14px;border:2px solid var(--line)}.veredicto strong{display:block;font-family:"Funnel Display",sans-serif;font-size:1.3rem}
+.veredicto p{margin:4px 0 0}.v-conviene{border-color:var(--ok)}.v-conviene strong{color:var(--ok)}.v-dudoso,.v-lento{border-color:var(--warn)}.v-dudoso strong,.v-lento strong{color:var(--warn)}.v-no{border-color:var(--bad)}.v-no strong{color:var(--bad)}
+/* Precios y listas */
+.planes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.plan .precio{margin:0 0 8px}.plan .precio b{font:700 2.1rem "Funnel Display",sans-serif}.plan ul{padding-left:20px;margin:0}
+.check{list-style:none;padding:0;columns:2;column-gap:28px}@media (max-width:700px){.check{columns:1}}.check li{break-inside:avoid;padding-left:28px;position:relative;margin:0 0 10px}
+.check li::before{content:"";position:absolute;left:4px;top:.45em;width:12px;height:7px;border-left:3px solid var(--ok);border-bottom:3px solid var(--ok);transform:rotate(-45deg)}
+.no{list-style:none;padding:0}.no li{padding-left:28px;position:relative;margin:8px 0;max-width:75ch}.no li::before{content:"✕";position:absolute;left:4px;color:var(--bad);font-weight:700}
+.clausula{background:var(--surface);border:2px solid var(--line);border-left:6px solid var(--bad);border-radius:var(--radius);padding:16px 18px;max-width:80ch}
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:8px 0}summary{cursor:pointer;font-weight:700}
+footer{padding:28px 16px 40px;color:var(--muted);border-top:1px solid var(--line)}
