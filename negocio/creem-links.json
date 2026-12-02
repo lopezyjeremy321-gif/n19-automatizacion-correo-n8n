@@ -1,0 +1,38 @@
+[
+  {
+    "nombre": "Email triage setup · 50% deposit",
+    "precio": 250,
+    "tipo": "unico",
+    "url": "https://www.creem.io/payment/prod_3pMacOFu6Uss7vjpxfHbp4"
+  },
+  {
+    "nombre": "n8n migration + hardening · 50% deposit",
+    "precio": 450,
+    "tipo": "unico",
+    "url": "https://www.creem.io/payment/prod_29ESH2kPaEqgwtC03yRJjt"
+  },
+  {
+    "nombre": "Email triage + n8n migration · 50% deposit",
+    "precio": 750,
+    "tipo": "unico",
+    "url": "https://www.creem.io/payment/prod_3OcaCwbHO8GPVUobmFH8Su"
+  },
+  {
+    "nombre": "Automation maintenance · Essential",
+    "precio": 150,
+    "tipo": "mensual",
+    "url": "https://www.creem.io/payment/prod_77VvyAT888WZAEWfHRKd3u"
+  },
+  {
+    "nombre": "Automation maintenance · Standard",
+    "precio": 250,
+    "tipo": "mensual",
+    "url": "https://www.creem.io/payment/prod_4hAcGxDVDYhZ7DJOfRatVs"
+  },
+  {
+    "nombre": "Automation maintenance · Complete",
+    "precio": 400,
+    "tipo": "mensual",
+    "url": "https://www.creem.io/payment/prod_3EjfNhR08A8kGhk2xgNT5N"
+  }
+]
