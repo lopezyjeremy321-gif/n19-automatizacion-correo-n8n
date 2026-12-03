@@ -1,0 +1,13 @@
+# Email automation with self-hosted n8n and human approval
+
+> Email triage on Gmail or Microsoft 365 with an approval queue, Zapier or Make moved to self-hosted n8n, a hardened server and monthly care.
+
+## Pages
+- [Email automation with self-hosted n8n and human approval](https://n19-automatizacion-correo-n8n.vercel.app/email-automation/): Email triage on Gmail or Microsoft 365 with an approval queue, Zapier or Make moved to self-hosted n8n, a hardened server and monthly care.
+- [Automatización de correo con n8n autoalojado y aprobación](https://n19-automatizacion-correo-n8n.vercel.app/es/automatizacion-de-correo/): Triaje de correo en Gmail o Microsoft 365 con cola de aprobación, paso de Zapier o Make a n8n autoalojado, servidor endurecido y mantenimiento mensual.
+
+## About
+- Built and operated by Jeiperd Solutions (Jeremy López, Dominican Republic). All services and case studies: https://jeiperd-servicios.vercel.app/all-services/
+- Contact: jeremy@jeiperdservices.com
+
+<!-- generado por scripts/seo.py -->
