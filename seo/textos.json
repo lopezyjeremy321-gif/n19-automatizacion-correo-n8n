@@ -1,0 +1,18 @@
+{
+  "/email-automation/": {
+    "title": "Email automation with self-hosted n8n and human approval",
+    "description": "Email triage on Gmail or Microsoft 365 with an approval queue, Zapier or Make moved to self-hosted n8n, a hardened server and monthly care."
+  },
+  "/es/automatizacion-de-correo/": {
+    "title": "Automatización de correo con n8n autoalojado y aprobación",
+    "description": "Triaje de correo en Gmail o Microsoft 365 con cola de aprobación, paso de Zapier o Make a n8n autoalojado, servidor endurecido y mantenimiento mensual."
+  },
+  "/": {
+    "title": "Email automation with self-hosted n8n and human approval",
+    "description": "Email triage on Gmail or Microsoft 365 with an approval queue, Zapier or Make moved to self-hosted n8n, a hardened server and monthly care."
+  },
+  "/es/": {
+    "title": "Automatización de correo con n8n autoalojado y aprobación",
+    "description": "Triaje de correo en Gmail o Microsoft 365 con cola de aprobación, paso de Zapier o Make a n8n autoalojado, servidor endurecido y mantenimiento mensual."
+  }
+}
