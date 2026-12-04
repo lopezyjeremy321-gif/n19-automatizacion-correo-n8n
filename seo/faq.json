@@ -1,0 +1,54 @@
+{
+  "/": [
+    {
+      "q": "How much does email triage with human approval cost for one Gmail or Microsoft 365 mailbox?",
+      "a": "US$500 for one mailbox, with categories, data extraction, drafts in your tone citing your FAQ, an approval queue with notice on Slack, Telegram or email, and accuracy measured on your own emails before switching on. It is paid as a US$250 deposit at the start and the rest on delivery."
+    },
+    {
+      "q": "How much does it cost to move my Zapier or Make automations to self-hosted n8n?",
+      "a": "US$900 covers the inventory of your Zaps or Make scenarios, up to 12 flows rebuilt and tested, a hardened VPS in your name, encrypted off-server backups with a restore test and one week running in parallel with rollback. Triage and migration together cost US$1,500."
+    },
+    {
+      "q": "How much is monthly maintenance for a self-hosted n8n and email automation setup?",
+      "a": "Essential is US$150/month, Standard US$250/month and Complete US$400/month. Your server, backup storage and any AI API are in your name and paid directly to each provider; all of these are opening prices."
+    },
+    {
+      "q": "How accurate will the AI email classification be on my own inbox?",
+      "a": "I don't promise a number before measuring it: on your mailbox I first measure a baseline and the real accuracy before switching anything on. In my blind test of 30 demo emails, Claude got 30 right, while the offline classifier got 7 right and sent 21 to a person."
+    },
+    {
+      "q": "What happens if someone edits an email draft after it was approved?",
+      "a": "It needs approval again. No flow sends anything to third parties without the explicit approval of an authorized person on your team, and the acceptance tests include trying to send without approval, which must be blocked."
+    },
+    {
+      "q": "Are fixes included after the email automation goes live?",
+      "a": "Yes, every package includes 30 days of fixes. After that, monthly care covers patches, n8n updates tested in a lab first, a monthly restore test, error alerts and a short report; there is no lifetime support."
+    }
+  ],
+  "/es/": [
+    {
+      "q": "¿Cuánto cuesta el triaje de correo con aprobación humana para un buzón de Gmail o Microsoft 365?",
+      "a": "US$500 por un buzón, con categorías, extracción de datos, borradores en su tono que citan sus preguntas frecuentes, cola de aprobación con aviso por Slack, Telegram o correo, y exactitud medida con sus propios correos antes de activarlo. Se paga con un anticipo de US$250 al empezar y el resto a la entrega."
+    },
+    {
+      "q": "¿Cuánto cuesta pasar mis automatizaciones de Zapier o Make a n8n autoalojado?",
+      "a": "US$900 cubren el inventario de sus Zaps o escenarios de Make, hasta 12 flujos reconstruidos y probados, un VPS endurecido a su nombre, copias cifradas fuera del servidor con prueba de restauración y una semana en paralelo con plan de vuelta atrás. Triaje y migración juntos cuestan US$1.500."
+    },
+    {
+      "q": "¿Cuánto cuesta el mantenimiento mensual de n8n y la automatización de correo?",
+      "a": "Esencial cuesta US$150/mes, Estándar US$250/mes y Completo US$400/mes. El servidor, el almacenamiento de copias y la API de IA van a su nombre y se pagan directo a cada proveedor; son precios de apertura."
+    },
+    {
+      "q": "¿Qué exactitud tendrá la clasificación de correos con IA en mi propia bandeja?",
+      "a": "No prometo una cifra antes de medirla: en su bandeja mido primero una línea base y la exactitud real, antes de activar nada. En mi prueba ciega con 30 correos demo, Claude acertó 30, y el clasificador sin conexión acertó 7 y pasó 21 a una persona."
+    },
+    {
+      "q": "¿Qué pasa si alguien edita un borrador de correo después de aprobarlo?",
+      "a": "Necesita aprobarse otra vez. Ningún flujo envía nada a terceros sin la aprobación explícita de una persona autorizada de su equipo, y las pruebas de aceptación incluyen intentar enviar sin aprobación, que debe quedar bloqueado."
+    },
+    {
+      "q": "¿Las correcciones están incluidas cuando la automatización de correo ya funciona?",
+      "a": "Sí, todos los paquetes incluyen 30 días de corrección. Después, el mantenimiento mensual cubre parches, actualizaciones de n8n probadas antes en un laboratorio, una prueba de restauración al mes, alertas de error y un informe breve; no hay soporte de por vida."
+    }
+  ]
+}
