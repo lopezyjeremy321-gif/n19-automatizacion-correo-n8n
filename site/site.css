@@ -4,7 +4,7 @@
 @font-face{font-family:"Familjen Grotesk";font-weight:700;font-display:swap;src:url(/fonts/FamiljenGrotesk-700.woff2) format("woff2")}
 @font-face{font-family:"Spline Sans Mono";font-weight:500;font-display:swap;src:url(/fonts/SplineSansMono-500.woff2) format("woff2")}
 /* Capa 1 · primitivos */
-:root{--paper-50:#f6f3ec;--paper-0:#fffdf8;--paper-100:#ece6da;--paper-300:#d6cdbb;--ink-950:#17202a;--ink-600:#4a5360;
+:root{--paper-50:#f4f6f9;--paper-0:#ffffff;--paper-100:#e8ebf0;--paper-300:#d0d6df;--ink-950:#17202a;--ink-600:#4a5360;
 --navy-950:#141c30;--navy-900:#1b2540;--navy-700:#33406a;--salmon-300:#ffb3a1;--salmon-200:#ffcfc3;--mint-300:#8fe3b4;--vermilion-700:#a12f1b;--green-700:#1f6b45;--amber-800:#7a4f00;
 --night-950:#0f1420;--night-900:#161d2c;--night-800:#1f2839;--night-600:#3a465c;
 /* Capa 2 · semántica */
@@ -20,11 +20,11 @@ a{color:var(--link)}h1,h2,h3{font-family:"Funnel Display","Familjen Grotesk",san
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .skip{position:absolute;left:-999px;top:0}.skip:focus{left:16px;top:12px;z-index:9;background:var(--surface);color:var(--text);padding:10px 14px;border-radius:8px}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 16px}section{padding:44px 0;border-top:1px solid var(--line)}.lead{max-width:70ch;color:var(--muted)}
-.mono,.tag,.kicker,.ruta .n,.badge{font-family:"Spline Sans Mono",ui-monospace,monospace;font-weight:500}
+.mono,.tag,.ruta .n,.badge{font-family:"Spline Sans Mono",ui-monospace,monospace;font-weight:500}
 /* Hallmark: la ruta real de un correo, con cifras de PP16 y PP19; la compuerta de aprobación en salmón */
 .hallmark{background:var(--hero-bg);color:var(--hero-text)}.hallmark a{color:var(--hero-text)}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:var(--wrap);margin:0 auto;padding:22px 16px 0}.tag{font-size:.85rem}
-.hero{max-width:var(--wrap);margin:0 auto;padding:28px 16px 48px}.kicker{color:var(--gate);font-size:.9rem;margin:0 0 12px}
+.hero{max-width:var(--wrap);margin:0 auto;padding:28px 16px 48px}
 .hero h1{font-size:clamp(2.1rem,4.8vw,3.5rem);max-width:21ch}.hero>p{color:var(--hero-muted);max-width:64ch}
 .acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .ruta-h{font-size:1.2rem;margin:36px 0 12px;color:var(--hero-text)}
@@ -43,7 +43,7 @@ main .cta{background:var(--text);color:var(--bg)}
 /* Pruebas */
 .pruebas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 .prueba{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}.prueba ul{padding-left:20px;margin:0 0 10px}.prueba li{margin-bottom:4px}
-.honesto{border-left:4px solid var(--warn);background:var(--surface);padding:10px 14px;max-width:80ch;margin-top:16px}
+.honesto{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:10px 14px;max-width:80ch;margin-top:16px}
 /* Calculadora */
 .calc{display:grid;grid-template-columns:1.35fr 1fr;gap:26px;align-items:start}@media (max-width:860px){.calc{grid-template-columns:1fr}}
 .form-calc{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}@media (max-width:560px){.form-calc{grid-template-columns:1fr}}
@@ -66,6 +66,7 @@ input,select{font:inherit;color:var(--text);background:var(--surface);border:1px
 .check{list-style:none;padding:0;columns:2;column-gap:28px}@media (max-width:700px){.check{columns:1}}.check li{break-inside:avoid;padding-left:28px;position:relative;margin:0 0 10px}
 .check li::before{content:"";position:absolute;left:4px;top:.45em;width:12px;height:7px;border-left:3px solid var(--ok);border-bottom:3px solid var(--ok);transform:rotate(-45deg)}
 .no{list-style:none;padding:0}.no li{padding-left:28px;position:relative;margin:8px 0;max-width:75ch}.no li::before{content:"✕";position:absolute;left:4px;color:var(--bad);font-weight:700}
-.clausula{background:var(--surface);border:2px solid var(--line);border-left:6px solid var(--bad);border-radius:var(--radius);padding:16px 18px;max-width:80ch}
+.clausula{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:16px 18px;max-width:80ch}
 details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:8px 0}summary{cursor:pointer;font-weight:700}
 footer{padding:28px 16px 40px;color:var(--muted);border-top:1px solid var(--line)}
+.hero .precio-linea{font-weight:700}.acciones{align-items:center}

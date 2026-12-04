@@ -1,10 +1,12 @@
-# Email automation with self-hosted n8n and human approval
+# Email automation with self-hosted n8n
 
-> Email triage on Gmail or Microsoft 365 with an approval queue, Zapier or Make moved to self-hosted n8n, a hardened server and monthly care.
+> Email triage on Gmail or Microsoft 365 with an approval queue, Zapier or Make moved to self-hosted n8n and a hardened server. Book a 15-min call.
 
 ## Pages
-- [Email automation with self-hosted n8n and human approval](https://n19-automatizacion-correo-n8n.vercel.app/email-automation/): Email triage on Gmail or Microsoft 365 with an approval queue, Zapier or Make moved to self-hosted n8n, a hardened server and monthly care.
-- [Automatización de correo con n8n autoalojado y aprobación](https://n19-automatizacion-correo-n8n.vercel.app/es/automatizacion-de-correo/): Triaje de correo en Gmail o Microsoft 365 con cola de aprobación, paso de Zapier o Make a n8n autoalojado, servidor endurecido y mantenimiento mensual.
+- [Email automation with self-hosted n8n | Jeiperd](https://n19-automatizacion-correo-n8n.vercel.app/email-automation/): Email triage on Gmail or Microsoft 365 with an approval queue, Zapier or Make moved to self-hosted n8n and a hardened server. Book a 15-min call.
+- [Automatización de correo con n8n autoalojado | Jeiperd](https://n19-automatizacion-correo-n8n.vercel.app/es/automatizacion-de-correo/): Triaje de correo en Gmail o Microsoft 365 con cola de aprobación, paso de Zapier o Make a n8n autoalojado y servidor endurecido. Agende 15 minutos.
+- [Migración de Zapier y Make a n8n | Jeiperd](https://n19-automatizacion-correo-n8n.vercel.app/es/migracion-n8n/): Hasta 12 Zaps o escenarios de Make en n8n autoalojado, servidor endurecido a su nombre y una semana en paralelo. US$900. Agende 15 minutos.
+- [Zapier and Make to n8n migration | Jeiperd](https://n19-automatizacion-correo-n8n.vercel.app/n8n-migration/): Up to 12 Zaps or Make scenarios rebuilt on self-hosted n8n, a hardened server in your name and a week in parallel. US$900. Book a 15-min call.
 
 ## About
 - Built and operated by Jeiperd Solutions (Jeremy López, Dominican Republic). All services and case studies: https://jeiperd-servicios.vercel.app/all-services/

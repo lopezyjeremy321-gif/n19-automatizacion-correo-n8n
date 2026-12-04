@@ -18,8 +18,8 @@ sys.path.insert(0, str(ROOT))
 from calc.ahorro import calcular  # noqa: E402
 
 TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"]
-PAGINAS = ("/email-automation/", "/es/automatizacion-de-correo/", "/", "/es/")
-PUERTO = 4700
+PAGINAS = ("/email-automation/", "/es/automatizacion-de-correo/", "/", "/es/", "/n8n-migration/", "/es/migracion-n8n/")
+PUERTO = 5126
 DOCS = ("CONTRATO.md", "RUNBOOK-ENDURECIMIENTO-VPS.md", "NOTA-DE-DATOS.md", "RETAINER.md", "PROPUESTA-PLANTILLA.md")
 
 
@@ -51,7 +51,7 @@ def main():
         for scheme in ("light", "dark"):
             ctx = b.new_context(color_scheme=scheme, viewport={"width": 1280, "height": 900})
             pg = ctx.new_page()
-            for path in PAGINAS[:2]:
+            for path in PAGINAS[:2] + PAGINAS[4:]:
                 pg.goto(base + path)
                 pg.evaluate("document.querySelectorAll('details').forEach(d => d.open = true)")
                 v = axe.run(pg, options={"runOnly": {"type": "tag", "values": TAGS}}).response["violations"]

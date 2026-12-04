@@ -47,11 +47,11 @@ ORIGEN = {"demo": ("demo", "demo", "b-demo"), "medido en demo": ("measured in de
 T = {
     "en": {"other": PATHS["es"], "ol": "Español", "title": "Email automation + self-hosted n8n on a hardened server",
            "desc": "Email triage with mandatory human approval, Zapier/Make to self-hosted n8n migration, VPS hardening and a monthly care plan. Savings calculator with visible assumptions.",
-           "skip": "Skip to content", "tag": "N19 · Email + n8n", "kicker": "Drafts, not auto-replies · your server, your keys",
-           "h1": "Your inbox sorted every morning, your automations on your own server, and nothing sent without a yes.",
-           "hero": "I set up email triage on Gmail or Microsoft 365 with a human approval queue, move your Zaps or Make scenarios to self-hosted n8n, and harden the server. Then I keep it patched, backed up and tested every month.",
+           "skip": "Skip to content", "tag": "Jeremy López · Jeiperd Solutions",
+           "h1": "Email automation with self-hosted n8n and human approval",
+           "hero": "Drafts, not auto-replies: nothing is sent without a yes from your team. I set up email triage on Gmail or Microsoft 365 with a human approval queue, move your Zaps or Make scenarios to self-hosted n8n, and harden the server. Then I keep it patched, backed up and tested every month.",
            "cta": "Calculate your savings", "cta2": "Book 15 minutes",
-           "ruta_h": "The path of an email, with the real numbers from my two public test projects",
+           "ruta_h": "The path of an email, with the measured numbers from my two public test projects",
            "ruta": [(str(A["correos_demo"]), "fictional emails classified", "PP16"), (str(A["borradores"]), "drafts waiting in the queue", "PP16"),
                     (f'{A["bloqueados"]}/{A["intentos_sin_aprobacion"]}', f'send attempts without approval blocked · {A["enviados_sin_aprobacion"]} sent', "PP16 · approval gate"),
                     (f'{B["flujos_n8n_ok"]}/{B["flujos_n8n_total"]}', f'flows passing end to end on real n8n {B["n8n_version"]}', "PP19"),
@@ -108,11 +108,11 @@ T = {
            "foot": "Jeremy López · Jeiperd Solutions · Dominican Republic (UTC-4)"},
     "es": {"other": PATHS["en"], "ol": "English", "title": "Automatización de correo + n8n autoalojado en un servidor endurecido",
            "desc": "Triaje de correo con aprobación humana obligatoria, migración de Zapier/Make a n8n autoalojado, endurecimiento del VPS y mantenimiento mensual. Calculadora de ahorro con supuestos a la vista.",
-           "skip": "Saltar al contenido", "tag": "N19 · Correo + n8n", "kicker": "Borradores, no respuestas automáticas · su servidor, sus llaves",
-           "h1": "Su bandeja ordenada cada mañana, sus automatizaciones en su propio servidor, y nada sale sin un sí.",
-           "hero": "Instalo un triaje de correo en Gmail o Microsoft 365 con cola de aprobación humana, paso sus Zaps o escenarios de Make a n8n autoalojado y endurezco el servidor. Después lo mantengo con parches, copias y pruebas cada mes.",
+           "skip": "Saltar al contenido", "tag": "Jeremy López · Jeiperd Solutions",
+           "h1": "Automatización de correo con n8n autoalojado y aprobación humana",
+           "hero": "Borradores, no respuestas automáticas: nada sale sin un sí de su equipo. Instalo un triaje de correo en Gmail o Microsoft 365 con cola de aprobación humana, paso sus Zaps o escenarios de Make a n8n autoalojado y endurezco el servidor. Después lo mantengo con parches, copias y pruebas cada mes.",
            "cta": "Calcule su ahorro", "cta2": "Agenda 15 minutos",
-           "ruta_h": "El camino de un correo, con las cifras reales de mis dos proyectos de prueba públicos",
+           "ruta_h": "El camino de un correo, con las cifras medidas en mis dos proyectos de prueba públicos",
            "ruta": [(str(A["correos_demo"]), "correos ficticios clasificados", "PP16"), (str(A["borradores"]), "borradores esperando en la cola", "PP16"),
                     (f'{A["bloqueados"]}/{A["intentos_sin_aprobacion"]}', f'intentos de envío sin aprobación bloqueados · {A["enviados_sin_aprobacion"]} enviados', "PP16 · compuerta de aprobación"),
                     (f'{B["flujos_n8n_ok"]}/{B["flujos_n8n_total"]}', f'flujos que pasan de punta a punta en n8n {B["n8n_version"]} real', "PP19"),
@@ -170,6 +170,84 @@ T = {
 }
 
 
+# Página propia de la migración + endurecimiento (producto aparte en Creem). Solo hechos del repo: PAQUETES, CONTRATO.md,
+# RUNBOOK-ENDURECIMIENTO-VPS.md, RETAINER.md, PROPUESTA-PLANTILLA.md y datos/pruebas.json (PP19).
+CREEM = json.loads((ROOT / "negocio" / "creem-links.json").read_text(encoding="utf-8"))
+creem_url = lambda nombre: next(l["url"] for l in CREEM if l["nombre"] == nombre)  # noqa: E731
+MIG = {
+    "en": {"path": "/n8n-migration/", "h1": "Zapier and Make to self-hosted n8n migration, with server hardening",
+           "mas": "n8n migration + hardening: what is included and how the cutover works",
+           "intro": "I move your Zaps or Make scenarios to n8n on a server in your name, harden that server and run both side by side for a week before you switch off the old plan.",
+           "precio": "US$900 fixed price: 50% (US$450) to start and 50% on acceptance. The server and backup storage are in your name and you pay each provider directly.",
+           "cta": "Pay the US$450 deposit", "o": "or", "cal": "book 15 minutes first",
+           "inc_h": "What's included", "inc": ["Inventory of your Zaps or Make scenarios; up to 12 flows rebuilt in n8n and tested", "A VPS in your name, hardened with the checklist below",
+                                             "Encrypted off-server backups with a restore test on delivery day", "One week running in parallel with Zapier or Make, with rollback",
+                                             "30 days of fixes included", "Every flow that sends to third parties goes through a human approval queue"],
+           "corte_h": "How the cutover and acceptance work", "corte": [
+               "Zapier or Make stays active for 7 days while n8n runs alongside. If a flow fails, it is switched off in n8n and the Zap is turned back on.",
+               "Each migrated flow passes its test with test data, and each flow that sends something to third parties proves it does not send without approval.",
+               "The read-only audit script shows OK on every control and a restore of the encrypted backup is completed.",
+               "You cancel your old plan only after you accept."],
+           "aporta_h": "What you provide", "aporta": [
+               "The server provider account and the backup storage, in your name and with your payment method.",
+               "A domain or subdomain pointing to the server; you or your DNS provider make that change.",
+               "The private key for the encrypted backups stays with you; the server only gets the public key.",
+               "A contact person with authority to approve."],
+           "prueba_h": "Tested before selling it", "prueba": f'In the public PP19 project, {B["flujos_n8n_ok"]} of {B["flujos_n8n_total"]} flows pass end to end on n8n {B["n8n_version"]} with Postgres (webhook, approval, send), and {B["scripts_ok"]} of {B["scripts_total"]} hardening and backup script checks pass in simulation.',
+           "caso": "See the PP19 case", "runbook": "Full hardening runbook",
+           "mensual": "After delivery, monthly care is optional, from US$150 a month, and covers patches, monthly restore tests and n8n updates tested in a lab.",
+           "no_h": "Not included", "no": ["Hosting n8n for several clients on my server or reselling access (n8n's Sustainable Use License)", "Promising that the server can't be breached or that you comply with any law", "“Lifetime support”", "New migrations after delivery: they are quoted separately"],
+           "calc": "Migration alone with a low Zapier or Make bill may not pay off. The calculator on the main page says when it doesn't:", "calc_l": "Email automation and savings calculator"},
+    "es": {"path": "/es/migracion-n8n/", "h1": "Migración de Zapier y Make a n8n autoalojado, con servidor endurecido",
+           "mas": "Migración a n8n + endurecimiento: qué incluye y cómo es el corte",
+           "intro": "Paso sus Zaps o escenarios de Make a n8n en un servidor a su nombre, endurezco ese servidor y los dejo funcionar en paralelo una semana antes de que usted apague el plan anterior.",
+           "precio": "US$900 a precio cerrado: 50 % (US$450) al empezar y 50 % a la aceptación. El servidor y el almacenamiento de copias están a su nombre y los paga usted directamente a cada proveedor.",
+           "cta": "Pagar el depósito de US$450", "o": "o", "cal": "agende 15 minutos antes",
+           "inc_h": "Qué incluye", "inc": ["Inventario de sus Zaps o escenarios de Make; hasta 12 flujos reconstruidos en n8n y probados", "Un VPS a su nombre, endurecido con la lista de abajo",
+                                          "Copias cifradas fuera del servidor con prueba de restauración el día de la entrega", "Una semana en paralelo con Zapier o Make, con vuelta atrás",
+                                          "30 días de corrección incluidos", "Todo flujo que envía algo a terceros pasa por una cola de aprobación humana"],
+           "corte_h": "Cómo son el corte y la aceptación", "corte": [
+               "Zapier o Make sigue activo 7 días mientras n8n funciona al lado. Si un flujo falla, se desactiva en n8n y se vuelve a activar el Zap.",
+               "Cada flujo migrado pasa su prueba con datos de prueba, y cada flujo que envía algo a terceros demuestra que sin aprobación no envía.",
+               "El script de auditoría de solo lectura muestra OK en todos los controles y se completa una restauración de la copia cifrada.",
+               "Usted cancela su plan anterior solo después de aceptar."],
+           "aporta_h": "Lo que aporta usted", "aporta": [
+               "La cuenta del proveedor del servidor y el almacenamiento de copias, a su nombre y con su medio de pago.",
+               "Un dominio o subdominio que apunte al servidor; ese cambio lo hace usted o su proveedor de DNS.",
+               "La clave privada de las copias cifradas la guarda usted; el servidor solo recibe la pública.",
+               "Una persona de contacto con autoridad para aprobar."],
+           "prueba_h": "Probado antes de venderlo", "prueba": f'En el proyecto público PP19, {B["flujos_n8n_ok"]} de {B["flujos_n8n_total"]} flujos pasan de punta a punta en n8n {B["n8n_version"]} con Postgres (webhook, aprobación, envío), y {B["scripts_ok"]} de {B["scripts_total"]} comprobaciones de los scripts de endurecimiento y copias pasan en simulación.',
+           "caso": "Ver el caso PP19", "runbook": "Runbook completo de endurecimiento",
+           "mensual": "Después de la entrega, el mantenimiento mensual es opcional, desde US$150 al mes, y cubre parches, prueba de restauración mensual y actualizaciones de n8n probadas en laboratorio.",
+           "no_h": "Lo que no incluye", "no": ["Alojar n8n de varios clientes en mi servidor ni revender el acceso (licencia Sustainable Use de n8n)", "Prometer que el servidor no se puede vulnerar ni que usted cumple alguna ley", "«Soporte de por vida»", "Migraciones nuevas después de la entrega: se presupuestan aparte"],
+           "calc": "Solo la migración, con una factura baja de Zapier o Make, puede no compensar. La calculadora de la página principal lo dice cuando no conviene:", "calc_l": "Automatización de correo y calculadora de ahorro"},
+}
+
+
+def migracion(lang: str) -> str:
+    t, m, es = T[lang], MIG[lang], lang == "es"
+    otro = "en" if es else "es"
+    lista = lambda xs: "".join(f"<li>{E(x)}</li>" for x in xs)  # noqa: E731
+    ld = {"@context": "https://schema.org", "@type": "Service", "name": m["h1"], "description": m["intro"], "provider": {"@type": "Person", "name": "Jeremy López", "email": MAIL},
+          "offers": {"@type": "Offer", "price": 900, "priceCurrency": "USD"}}
+    return head(lang, m["h1"], m["intro"], m["path"]) + f"""<link rel="alternate" hreflang="en" href="{URL}{MIG["en"]["path"]}"><link rel="alternate" hreflang="es" href="{URL}{MIG["es"]["path"]}">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head>
+<body><a class="skip" href="#main">{t["skip"]}</a>
+<header class="hallmark"><div class="bar"><a class="tag" href="{PATHS[lang]}">{E(m["calc_l"])}</a><a href="{MIG[otro]["path"]}" hreflang="{otro}" lang="{otro}">{t["ol"]}</a></div>
+<div class="hero"><h1>{E(m["h1"])}</h1><p>{E(m["intro"])}</p><p class="precio-linea">{E(m["precio"])}</p>
+<p class="acciones"><a class="cta" href="{creem_url("n8n migration + hardening · 50% deposit")}" rel="noopener">{E(m["cta"])}</a> <span>{m["o"]} <a href="{CAL}">{m["cal"]}</a></span></p></div></header>
+<main id="main" class="wrap">
+<section aria-labelledby="h-inc"><h2 id="h-inc">{m["inc_h"]}</h2><ul>{lista(m["inc"])}</ul></section>
+<section aria-labelledby="h-hard"><h2 id="h-hard">{t["hard_h"]}</h2><ul class="check">{lista(t["hard"])}</ul><p><a href="/docs/RUNBOOK-ENDURECIMIENTO-VPS.md">{m["runbook"]}</a></p></section>
+<section aria-labelledby="h-corte"><h2 id="h-corte">{m["corte_h"]}</h2><ol>{lista(m["corte"])}</ol></section>
+<section aria-labelledby="h-aporta"><h2 id="h-aporta">{m["aporta_h"]}</h2><ul>{lista(m["aporta"])}</ul></section>
+<section aria-labelledby="h-prueba"><h2 id="h-prueba">{m["prueba_h"]}</h2><p>{E(m["prueba"])}</p><p><a href="{B["url"]}/{"es/" if es else ""}">{m["caso"]}</a></p></section>
+<section id="comprar" aria-labelledby="h-precio"><h2 id="h-precio">{t["precios_h"]}</h2><p>{E(m["precio"])}</p><p>{E(m["mensual"])} <a href="/docs/RETAINER.md">{t["mensual_l"]}</a></p>
+<p>{E(m["calc"])} <a href="{PATHS[lang]}#calculadora">{E(m["calc_l"])}</a></p><h3>{m["no_h"]}</h3><ul class="no">{lista(m["no"])}</ul></section>
+<section id="contacto" aria-labelledby="h-c"><h2 id="h-c">{"Contacto" if es else "Contact"}</h2><p><a href="mailto:{MAIL}">{MAIL}</a> · <a href="{CAL}">{t["cta2"]}</a></p></section>
+</main><footer class="wrap"><p>{t["foot"]} · <a href="{REPO}">GitHub</a></p></footer></body></html>"""
+
+
 def head(lang, title, desc, path):
     return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{URL}{path}">
@@ -214,7 +292,7 @@ def page(lang: str) -> str:
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head>
 <body><a class="skip" href="#main">{t["skip"]}</a>
 <header class="hallmark"><div class="bar"><span class="tag">{t["tag"]}</span><a href="{t["other"]}" hreflang="{"es" if lang == "en" else "en"}" lang="{"es" if lang == "en" else "en"}">{t["ol"]}</a></div>
-<div class="hero"><p class="kicker">{E(t["kicker"])}</p><h1>{E(t["h1"])}</h1><p>{E(t["hero"])}</p>
+<div class="hero"><h1>{E(t["h1"])}</h1><p>{E(t["hero"])}</p>
 <p class="acciones"><a class="cta" href="#calculadora">{t["cta"]}</a><a class="cta sec" href="{CAL}">{t["cta2"]}</a></p>
 <h2 class="ruta-h">{E(t["ruta_h"])}</h2><ol class="ruta">{ruta}</ol></div></header>
 <main id="main" class="wrap">
@@ -224,10 +302,10 @@ def page(lang: str) -> str:
 <article class="prueba"><h3>{t["pp19_h"]}</h3><ul>{"".join(f"<li>{E(x)}</li>" for x in t["pp19"])}</ul><p><a href="{pp19_l}">{t["ver_caso"]}</a> · <a href="{B["repo"]}">{t["repo"]}</a></p></article>
 </div><p class="honesto">{E(t["honesto"])}</p></section>
 <section id="calculadora" aria-labelledby="h-calc"><h2 id="h-calc">{t["calc_h"]}</h2><p class="lead">{E(t["calc_p"])}</p>
-<div class="calc"><form id="calc" class="form-calc">{grupos}<button class="cta" type="submit">{t["calc_btn"]}</button></form><div class="salida" aria-live="polite">{salida}</div></div>
+<div class="calc"><form id="calc" class="form-calc">{grupos}<button class="cta sec" type="submit">{t["calc_btn"]}</button></form><div class="salida" aria-live="polite">{salida}</div></div>
 <script type="application/json" id="datos-calc">{json.dumps(datos, ensure_ascii=False).replace("</", "<\\/")}</script></section>
 <section aria-labelledby="h-precios"><h2 id="h-precios">{t["precios_h"]}</h2><div class="planes">{planes}</div>
-<h3>{t["mensual_h"]}</h3><p>{mensual} · <a href="/docs/RETAINER.md">{t["mensual_l"]}</a></p><p class="lead">{E(t["precios_n"])}</p></section>
+<h3>{t["mensual_h"]}</h3><p>{mensual} · <a href="/docs/RETAINER.md">{t["mensual_l"]}</a></p><p class="lead">{E(t["precios_n"])}</p><p><a href="{MIG[lang]["path"]}">{E(MIG[lang]["mas"])}</a></p></section>
 <section aria-labelledby="h-hard"><h2 id="h-hard">{t["hard_h"]}</h2><ul class="check">{"".join(f"<li>{E(x)}</li>" for x in t["hard"])}</ul><p><a href="/docs/RUNBOOK-ENDURECIMIENTO-VPS.md">{t["hard_l"]}</a></p></section>
 <section aria-labelledby="h-cl"><h2 id="h-cl">{t["clausula_h"]}</h2><p class="clausula">{E(t["clausula"])}</p><h3>{t["no_h"]}</h3><ul class="no">{"".join(f"<li>{E(x)}</li>" for x in t["no"])}</ul></section>
 <section aria-labelledby="h-docs"><h2 id="h-docs">{t["docs_h"]}</h2><ul>{docs}</ul></section>
@@ -251,9 +329,13 @@ def main():
     for lang, rutas in (("en", ("", "email-automation")), ("es", ("es", "es/automatizacion-de-correo"))):
         for r in rutas:
             (SITE / r / "index.html").write_text(page(lang), encoding="utf-8")
+    for lang in ("en", "es"):
+        destino = SITE / MIG[lang]["path"].strip("/") / "index.html"
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_text(migracion(lang), encoding="utf-8")
     (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {URL}/sitemap.xml\n", encoding="utf-8")
     (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-                                      + "".join(f"<url><loc>{URL}{p}</loc></url>" for p in PATHS.values()) + "</urlset>\n", encoding="utf-8")
+                                      + "".join(f"<url><loc>{URL}{p}</loc></url>" for p in (*PATHS.values(), MIG["en"]["path"], MIG["es"]["path"])) + "</urlset>\n", encoding="utf-8")
     print("site/ listo:", sum(1 for _ in SITE.rglob("*") if _.is_file()), "archivos")
 
 

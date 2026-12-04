@@ -31,3 +31,9 @@
 | Automation maintenance · Standard | US$250/mes | https://www.creem.io/payment/prod_4hAcGxDVDYhZ7DJOfRatVs |
 | Automation maintenance · Complete | US$400/mes | https://www.creem.io/payment/prod_3EjfNhR08A8kGhk2xgNT5N |
 
+
+## 2026-12-04 · Página de migración a n8n
+
+- Nueva página `/n8n-migration/` y `/es/migracion-n8n/` para el paquete «migración + endurecimiento» (US$900, depósito del 50 % con su enlace de Creem). Usa solo lo que ya describen el runbook, el contrato y PP19; 50 preguntas frecuentes por idioma en `seo/faq.json`.
+- Un solo botón principal por página: los enlaces de compra que inyecta `creem.py` y el botón de la calculadora pasan a estilo secundario (`cta sec`).
+- Se quitan señales de «hecho con IA»: kicker con puntos, fondos crema, bordes laterales de color y la palabra «real» como relleno. El H1 dice el servicio con las palabras que se buscan.

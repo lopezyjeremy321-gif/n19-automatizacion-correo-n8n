@@ -402,5 +402,409 @@
       "q": "¿Puedo ver una demo del triaje de correo antes de contratar?",
       "a": "Sí: la demo pública PP16 muestra el triaje con aprobación humana y la PP19 el paso de Zapier a n8n. Usan empresas y correos ficticios, no clientes reales."
     }
+  ],
+  "/n8n-migration/": [
+    {
+      "q": "What does the n8n migration + hardening package include?",
+      "a": "An inventory of your Zaps or Make scenarios, up to 12 flows rebuilt in n8n and tested, a hardened VPS in your name, encrypted off-server backups with a restore test and one week in parallel with rollback."
+    },
+    {
+      "q": "Why is the n8n migration checkout US$450 if the package costs US$900?",
+      "a": "The US$450 link is the 50% deposit to start. The other 50% is paid on acceptance, after the flows, the server audit and the restore test pass."
+    },
+    {
+      "q": "Does the US$900 include the server and backup storage?",
+      "a": "No. The VPS and the backup storage are in your name and you pay each provider directly. The price covers the migration and hardening work."
+    },
+    {
+      "q": "Which Ubuntu version does the hardening runbook target?",
+      "a": "A VPS running Ubuntu 22.04 or 24.04, contracted in the client's name."
+    },
+    {
+      "q": "How do you make sure I don't get locked out of my server while hardening SSH?",
+      "a": "The provider's web console stays open during the work, and before closing the session a second one is opened to confirm the new user can log in with its key."
+    },
+    {
+      "q": "What changes in SSH when the server is hardened?",
+      "a": "Root can no longer log in over SSH, passwords are turned off so only keys work, login attempts are limited to 3, and a non-root user with sudo is created."
+    },
+    {
+      "q": "Which ports stay open on a hardened n8n server?",
+      "a": "Only 22, 80 and 443. n8n's own port is not published; it listens only on Docker's internal network behind the HTTPS proxy."
+    },
+    {
+      "q": "Can SSH be restricted to my office IP addresses?",
+      "a": "Yes, as an option, if your team's IP addresses are fixed."
+    },
+    {
+      "q": "What does fail2ban do on an n8n server?",
+      "a": "It blocks IP addresses that fail SSH logins repeatedly. The runbook sets the sshd jail to 5 attempts and a one-hour ban."
+    },
+    {
+      "q": "Do security updates install themselves on the server?",
+      "a": "Yes, security patches install automatically with unattended-upgrades, and reboots happen in a window agreed with you."
+    },
+    {
+      "q": "Why is n8n pinned to a fixed version instead of latest?",
+      "a": "So an update never arrives by surprise and breaks a flow. n8n is updated on purpose: read the release notes, test in a lab, back up, update and test again."
+    },
+    {
+      "q": "Why is n8n never updated on a Friday?",
+      "a": "Because if something breaks, nobody wants to find out over the weekend. The runbook rules it out."
+    },
+    {
+      "q": "How is HTTPS set up in front of self-hosted n8n?",
+      "a": "Caddy sits in front of n8n with automatic HTTPS and security headers such as HSTS, nosniff and Referrer-Policy, and plain HTTP redirects to HTTPS."
+    },
+    {
+      "q": "Which n8n settings are changed for security?",
+      "a": "Secure cookies on, access to environment variables from nodes blocked, diagnostics off and execution history set to expire after 14 days."
+    },
+    {
+      "q": "Why does n8n use Postgres instead of the default database?",
+      "a": "The setup from PP19 runs n8n with Postgres on the internal network only, with a long password kept in a protected .env file outside any repository."
+    },
+    {
+      "q": "Who owns the n8n owner account after the migration?",
+      "a": "You do. The owner account is in your name with a long password and 2FA. I get my own account that you can revoke."
+    },
+    {
+      "q": "Where are my Gmail, Microsoft 365 or CRM credentials stored in n8n?",
+      "a": "Only in n8n's credentials manager, with the minimum permissions each service needs. Never in repositories, emails or chats."
+    },
+    {
+      "q": "How are the n8n backups encrypted?",
+      "a": "A daily job dumps Postgres and the n8n data, encrypts it with age using a public key and uploads it with rclone to off-server storage. Backups are kept 30 days."
+    },
+    {
+      "q": "Where should the off-server backups be stored?",
+      "a": "In storage in your name, for example an S3-compatible bucket or Backblaze B2, with a credential limited to that bucket."
+    },
+    {
+      "q": "How does the restore test on delivery day work?",
+      "a": "The latest backup is downloaded, decrypted with your private key, restored into a throwaway Postgres and the flows are counted. The date and result go in the delivery report."
+    },
+    {
+      "q": "Why must I keep the age private key and not the server?",
+      "a": "If the server is compromised, an attacker who finds the backups still can't read them. Only you can decrypt them, so keep the key in a password manager or on paper in a safe."
+    },
+    {
+      "q": "What does the read-only audit script check on the server?",
+      "a": "SSH without root, SSH without passwords, the firewall on, only ports 22, 80 and 443, fail2ban, automatic updates, n8n not exposed directly and a backup from the last 26 hours."
+    },
+    {
+      "q": "What is in the delivery report of the n8n migration?",
+      "a": "The audit script output, the date of the restore test, the list of flows and who approves each one, and where each secret is kept, without the secret itself."
+    },
+    {
+      "q": "How does the human approval queue work in n8n flows?",
+      "a": "Every flow that sends something outside your organization passes through a Wait node; a person approves or rejects from a notice on Slack, Telegram or internal email."
+    },
+    {
+      "q": "How do you test that a flow does not send without approval?",
+      "a": "Three checks: run the flow without approving and nothing goes out, reject and nothing goes out, approve and it goes out once."
+    },
+    {
+      "q": "Can internal alerts skip the approval queue?",
+      "a": "Yes, if you list them in writing in the proposal, for example an alert to your own team on Slack or Telegram. Anything going to third parties always needs approval."
+    },
+    {
+      "q": "How will I know if an n8n flow fails after the migration?",
+      "a": "An error alert flow (Error Trigger to an internal notice) is set up and tested by causing a failure on purpose."
+    },
+    {
+      "q": "What do I need to give you before the n8n migration starts?",
+      "a": "A signed contract, a VPS and backup storage in your name, a domain or subdomain pointing to the server, and a contact person with authority to approve."
+    },
+    {
+      "q": "Who changes the DNS to point my subdomain to the n8n server?",
+      "a": "You or your DNS provider. I don't change your DNS."
+    },
+    {
+      "q": "What SSH key is used for my server?",
+      "a": "A new ed25519 key created just for your project. The private key never leaves the work machine."
+    },
+    {
+      "q": "Do my Zaps keep running during the migration?",
+      "a": "Yes. Zapier or Make stays active during the 7-day parallel run, and you only cancel it after you accept the new setup."
+    },
+    {
+      "q": "Are fixes included after the migration is delivered?",
+      "a": "Yes, 30 days of fixes are included, as in every package."
+    },
+    {
+      "q": "What happens after the 30 days of fixes?",
+      "a": "You can run the server yourself with the runbook, or take an optional monthly care plan from US$150 a month with patches, monthly restore tests and tested n8n updates."
+    },
+    {
+      "q": "Can I buy the n8n migration without the email triage?",
+      "a": "Yes. The migration + hardening is sold on its own for US$900; triage alone is US$500 and both together are US$1,500."
+    },
+    {
+      "q": "Is the n8n migration a good deal if my Zapier bill is small?",
+      "a": "Often not on its own. The calculator on the main page separates platform savings from triage time and says when the migration alone does not pay for a care plan."
+    },
+    {
+      "q": "What is n8n's Sustainable Use License and how does it affect me?",
+      "a": "It is n8n's license for self-hosting. Because of it, I don't host n8n for several clients on my own server or resell access; each client runs n8n on its own server."
+    },
+    {
+      "q": "Has the hardening been tested?",
+      "a": "In the public PP19 project, 8 of 8 checks of the hardening and backup scripts pass in simulation, and 12 of 12 flows pass end to end on n8n 3.4.1 with Postgres."
+    },
+    {
+      "q": "Does a hardened VPS replace a security audit?",
+      "a": "No. Hardening reduces known risks; it is not a formal security audit and does not ensure compliance with any standard."
+    },
+    {
+      "q": "Can you migrate Make scenarios as well as Zapier Zaps?",
+      "a": "Yes. The inventory covers your Zaps or Make scenarios, and each one is rebuilt in n8n and tested."
+    },
+    {
+      "q": "Is a migrated n8n flow a copy of the Zap or a rebuild?",
+      "a": "A rebuild: each flow is recreated with n8n nodes and must pass its own test with test data before acceptance."
+    },
+    {
+      "q": "Why use Docker for self-hosted n8n?",
+      "a": "It keeps n8n, Postgres and the proxy separate, makes the version easy to pin and lets the database stay on an internal network with no public port."
+    },
+    {
+      "q": "What happens to the n8n encryption key during the migration?",
+      "a": "A key is generated for you and stored outside the server as well, because without it the credentials in a backup can't be decrypted."
+    },
+    {
+      "q": "Can my developers keep working on the n8n flows after delivery?",
+      "a": "Yes. The server and n8n are yours; your team can use its own accounts. Keep the approval queue on every flow that sends to third parties."
+    },
+    {
+      "q": "How long is the n8n execution history kept on my server?",
+      "a": "14 days, so the database doesn't grow without limit and old data with personal details doesn't pile up."
+    },
+    {
+      "q": "Can the hardening be done on a server I already run n8n on?",
+      "a": "The runbook is written for a VPS in your name prepared for this project. If you already have one, mention it before ordering so we can check it fits."
+    },
+    {
+      "q": "How do I pay the deposit for the n8n migration?",
+      "a": "With the Creem link on the page. Creem is the merchant of record and handles tax and invoices."
+    },
+    {
+      "q": "Do you need my Zapier or Make password for the inventory?",
+      "a": "Access is shared in a safe way agreed in the contract, never by email or chat, and credentials are never stored in repositories or messages."
+    },
+    {
+      "q": "Who is the n8n migration service for?",
+      "a": "Small companies that pay Zapier or Make for forms, CRM updates and notices and want those automations on their own server, with a human approval step before anything is sent out."
+    },
+    {
+      "q": "How long does the n8n migration take?",
+      "a": "It depends on how many flows you have, up to 12. After the build there is one week running in parallel before acceptance, so plan for that week on top of the build time."
+    },
+    {
+      "q": "What is the rollback plan if n8n doesn't work out?",
+      "a": "During the parallel week, any failing flow is switched off in n8n and its Zap is turned back on. Your old plan stays active until you accept."
+    }
+  ],
+  "/es/migracion-n8n/": [
+    {
+      "q": "¿Qué incluye el paquete de migración a n8n + endurecimiento?",
+      "a": "Un inventario de sus Zaps o escenarios de Make, hasta 12 flujos reconstruidos en n8n y probados, un VPS a su nombre endurecido, copias cifradas fuera del servidor con prueba de restauración y una semana en paralelo con vuelta atrás."
+    },
+    {
+      "q": "¿Por qué el pago de la migración a n8n es de US$450 si el paquete cuesta US$900?",
+      "a": "El enlace de US$450 es el depósito del 50 % para empezar. El otro 50 % se paga a la aceptación, cuando pasan los flujos, la auditoría del servidor y la prueba de restauración."
+    },
+    {
+      "q": "¿Los US$900 incluyen el servidor y el almacenamiento de copias?",
+      "a": "No. El VPS y el almacenamiento de copias están a su nombre y los paga usted directamente a cada proveedor. El precio cubre el trabajo de migración y endurecimiento."
+    },
+    {
+      "q": "¿Para qué versión de Ubuntu está pensado el runbook de endurecimiento?",
+      "a": "Para un VPS con Ubuntu 22.04 o 24.04, contratado a nombre del cliente."
+    },
+    {
+      "q": "¿Cómo se asegura de que no me quede fuera del servidor al endurecer SSH?",
+      "a": "La consola web del proveedor queda abierta durante el trabajo, y antes de cerrar la sesión se abre otra para comprobar que el nuevo usuario entra con su llave."
+    },
+    {
+      "q": "¿Qué cambia en SSH cuando se endurece el servidor?",
+      "a": "Root ya no puede entrar por SSH, las contraseñas se desactivan para que solo funcionen las llaves, los intentos se limitan a 3 y se crea un usuario sin privilegios con sudo."
+    },
+    {
+      "q": "¿Qué puertos quedan abiertos en un servidor n8n endurecido?",
+      "a": "Solo 22, 80 y 443. El puerto propio de n8n no se publica; escucha solo en la red interna de Docker detrás del proxy HTTPS."
+    },
+    {
+      "q": "¿Se puede limitar SSH a las IP de mi oficina?",
+      "a": "Sí, como opción, si las IP de su equipo son fijas."
+    },
+    {
+      "q": "¿Qué hace fail2ban en un servidor n8n?",
+      "a": "Bloquea las IP que fallan el acceso SSH una y otra vez. El runbook deja la jaula sshd en 5 intentos y un bloqueo de una hora."
+    },
+    {
+      "q": "¿Las actualizaciones de seguridad se instalan solas en el servidor?",
+      "a": "Sí, los parches de seguridad se instalan solos con unattended-upgrades, y los reinicios se hacen en una ventana acordada con usted."
+    },
+    {
+      "q": "¿Por qué n8n va con una versión fija y no con latest?",
+      "a": "Para que una actualización nunca llegue por sorpresa y rompa un flujo. n8n se actualiza a propósito: leer las notas de versión, probar en un laboratorio, hacer copia, actualizar y volver a probar."
+    },
+    {
+      "q": "¿Por qué n8n nunca se actualiza en viernes?",
+      "a": "Porque si algo se rompe, nadie quiere descubrirlo el fin de semana. El runbook lo descarta."
+    },
+    {
+      "q": "¿Cómo se configura HTTPS delante de n8n autoalojado?",
+      "a": "Caddy va delante de n8n con HTTPS automático y cabeceras de seguridad como HSTS, nosniff y Referrer-Policy, y el HTTP sin cifrar redirige a HTTPS."
+    },
+    {
+      "q": "¿Qué ajustes de n8n se cambian por seguridad?",
+      "a": "Cookies seguras activadas, acceso a las variables de entorno desde los nodos bloqueado, diagnósticos desactivados y el historial de ejecuciones con caducidad de 14 días."
+    },
+    {
+      "q": "¿Por qué n8n usa Postgres en lugar de la base de datos por defecto?",
+      "a": "La configuración de PP19 ejecuta n8n con Postgres solo en la red interna, con una contraseña larga guardada en un archivo .env protegido y fuera de cualquier repositorio."
+    },
+    {
+      "q": "¿De quién es la cuenta de propietario de n8n después de la migración?",
+      "a": "Suya. La cuenta de propietario está a su nombre con una contraseña larga y 2FA. Yo tengo mi propia cuenta, que usted puede revocar."
+    },
+    {
+      "q": "¿Dónde se guardan en n8n mis credenciales de Gmail, Microsoft 365 o el CRM?",
+      "a": "Solo en el gestor de credenciales de n8n, con los permisos mínimos que necesita cada servicio. Nunca en repositorios, correos ni chats."
+    },
+    {
+      "q": "¿Cómo se cifran las copias de n8n?",
+      "a": "Una tarea diaria vuelca Postgres y los datos de n8n, los cifra con age usando una clave pública y los sube con rclone a un almacenamiento externo. Las copias se guardan 30 días."
+    },
+    {
+      "q": "¿Dónde se deberían guardar las copias fuera del servidor?",
+      "a": "En un almacenamiento a su nombre, por ejemplo un bucket compatible con S3 o Backblaze B2, con una credencial limitada a ese bucket."
+    },
+    {
+      "q": "¿Cómo funciona la prueba de restauración del día de la entrega?",
+      "a": "Se descarga la última copia, se descifra con su clave privada, se restaura en un Postgres desechable y se cuentan los flujos. La fecha y el resultado van en el informe de entrega."
+    },
+    {
+      "q": "¿Por qué la clave privada de age la guardo yo y no el servidor?",
+      "a": "Si el servidor se ve comprometido, quien encuentre las copias no puede leerlas. Solo usted puede descifrarlas, así que guarde la clave en un gestor de contraseñas o en papel en una caja fuerte."
+    },
+    {
+      "q": "¿Qué revisa en el servidor el script de auditoría de solo lectura?",
+      "a": "SSH sin root, SSH sin contraseñas, firewall activo, solo los puertos 22, 80 y 443, fail2ban, actualizaciones automáticas, n8n no expuesto directo y una copia de las últimas 26 horas."
+    },
+    {
+      "q": "¿Qué trae el informe de entrega de la migración a n8n?",
+      "a": "La salida del script de auditoría, la fecha de la prueba de restauración, la lista de flujos y quién aprueba cada uno, y dónde está cada secreto, sin el secreto."
+    },
+    {
+      "q": "¿Cómo funciona la cola de aprobación humana en los flujos de n8n?",
+      "a": "Todo flujo que envía algo fuera de su organización pasa por un nodo Wait; una persona aprueba o rechaza desde un aviso en Slack, Telegram o correo interno."
+    },
+    {
+      "q": "¿Cómo prueba que un flujo no envía sin aprobación?",
+      "a": "Tres comprobaciones: lanzar el flujo sin aprobar y no sale nada, rechazar y no sale nada, aprobar y sale una vez."
+    },
+    {
+      "q": "¿Los avisos internos pueden saltarse la cola de aprobación?",
+      "a": "Sí, si los enumera por escrito en la propuesta, por ejemplo una alerta a su propio equipo en Slack o Telegram. Lo que va a terceros siempre necesita aprobación."
+    },
+    {
+      "q": "¿Cómo sabré si un flujo de n8n falla después de la migración?",
+      "a": "Se configura un flujo de alerta de errores (Error Trigger hacia un aviso interno) y se prueba provocando un fallo a propósito."
+    },
+    {
+      "q": "¿Qué tengo que darle antes de empezar la migración a n8n?",
+      "a": "Un contrato firmado, un VPS y almacenamiento de copias a su nombre, un dominio o subdominio que apunte al servidor y una persona de contacto con autoridad para aprobar."
+    },
+    {
+      "q": "¿Quién cambia el DNS para que mi subdominio apunte al servidor n8n?",
+      "a": "Usted o su proveedor de DNS. Yo no cambio su DNS."
+    },
+    {
+      "q": "¿Qué llave SSH se usa para mi servidor?",
+      "a": "Una llave ed25519 nueva creada solo para su proyecto. La privada nunca sale del equipo de trabajo."
+    },
+    {
+      "q": "¿Mis Zaps siguen funcionando durante la migración?",
+      "a": "Sí. Zapier o Make sigue activo durante los 7 días en paralelo, y solo lo cancela después de aceptar la nueva configuración."
+    },
+    {
+      "q": "¿Se incluyen correcciones después de entregar la migración?",
+      "a": "Sí, se incluyen 30 días de corrección, como en todos los paquetes."
+    },
+    {
+      "q": "¿Qué pasa después de los 30 días de corrección?",
+      "a": "Puede llevar el servidor usted mismo con el runbook, o contratar un mantenimiento mensual opcional desde US$150 al mes con parches, prueba de restauración mensual y actualizaciones de n8n probadas."
+    },
+    {
+      "q": "¿Puedo contratar la migración a n8n sin el triaje de correo?",
+      "a": "Sí. La migración + endurecimiento se vende sola por US$900; el triaje solo cuesta US$500 y los dos juntos US$1.500."
+    },
+    {
+      "q": "¿Compensa la migración a n8n si mi factura de Zapier es pequeña?",
+      "a": "A menudo no, por sí sola. La calculadora de la página principal separa el ahorro de plataforma del tiempo de triaje y dice cuándo la migración sola no paga un mantenimiento."
+    },
+    {
+      "q": "¿Qué es la licencia Sustainable Use de n8n y en qué me afecta?",
+      "a": "Es la licencia de n8n para autoalojarlo. Por ella no alojo n8n de varios clientes en mi servidor ni revendo el acceso; cada cliente ejecuta n8n en su propio servidor."
+    },
+    {
+      "q": "¿Se ha probado el endurecimiento?",
+      "a": "En el proyecto público PP19, 8 de 8 comprobaciones de los scripts de endurecimiento y copias pasan en simulación, y 12 de 12 flujos pasan de punta a punta en n8n 3.4.1 con Postgres."
+    },
+    {
+      "q": "¿Un VPS endurecido sustituye una auditoría de seguridad?",
+      "a": "No. El endurecimiento reduce riesgos conocidos; no es una auditoría de seguridad formal ni asegura el cumplimiento de ninguna norma."
+    },
+    {
+      "q": "¿Puede migrar escenarios de Make además de Zaps de Zapier?",
+      "a": "Sí. El inventario cubre sus Zaps o escenarios de Make, y cada uno se reconstruye en n8n y se prueba."
+    },
+    {
+      "q": "¿Un flujo migrado a n8n es una copia del Zap o una reconstrucción?",
+      "a": "Una reconstrucción: cada flujo se crea de nuevo con nodos de n8n y tiene que pasar su prueba con datos de prueba antes de la aceptación."
+    },
+    {
+      "q": "¿Por qué usar Docker para n8n autoalojado?",
+      "a": "Mantiene separados n8n, Postgres y el proxy, permite fijar la versión con facilidad y deja la base de datos en una red interna sin puerto público."
+    },
+    {
+      "q": "¿Qué pasa con la clave de cifrado de n8n durante la migración?",
+      "a": "Se genera una clave para usted y se guarda también fuera del servidor, porque sin ella no se pueden descifrar las credenciales de una copia."
+    },
+    {
+      "q": "¿Mis desarrolladores pueden seguir trabajando en los flujos de n8n después de la entrega?",
+      "a": "Sí. El servidor y n8n son suyos; su equipo puede usar sus propias cuentas. Mantenga la cola de aprobación en todo flujo que envía a terceros."
+    },
+    {
+      "q": "¿Cuánto tiempo se guarda el historial de ejecuciones de n8n en mi servidor?",
+      "a": "14 días, para que la base de datos no crezca sin límite y no se acumulen datos antiguos con información personal."
+    },
+    {
+      "q": "¿Se puede endurecer un servidor donde ya tengo n8n?",
+      "a": "El runbook está escrito para un VPS a su nombre preparado para este proyecto. Si ya tiene uno, dígalo antes de contratar para ver si encaja."
+    },
+    {
+      "q": "¿Cómo pago el depósito de la migración a n8n?",
+      "a": "Con el enlace de Creem de la página. Creem es el comercio registrado y se ocupa de impuestos y facturas."
+    },
+    {
+      "q": "¿Necesita mi contraseña de Zapier o Make para el inventario?",
+      "a": "El acceso se comparte de forma segura según el contrato, nunca por correo ni chat, y las credenciales nunca se guardan en repositorios ni mensajes."
+    },
+    {
+      "q": "¿Para quién es el servicio de migración a n8n?",
+      "a": "Para empresas pequeñas que pagan Zapier o Make por formularios, avisos y actualizaciones del CRM y quieren esas automatizaciones en su propio servidor, con aprobación humana antes de enviar nada."
+    },
+    {
+      "q": "¿Cuánto tarda la migración a n8n?",
+      "a": "Depende de cuántos flujos tenga, hasta 12. Después de la construcción hay una semana en paralelo antes de la aceptación, así que cuente esa semana además del tiempo de construcción."
+    },
+    {
+      "q": "¿Cuál es el plan de vuelta atrás si n8n no funciona?",
+      "a": "Durante la semana en paralelo, cualquier flujo que falle se desactiva en n8n y su Zap se vuelve a activar. Su plan anterior sigue activo hasta que usted acepta."
+    }
   ]
 }

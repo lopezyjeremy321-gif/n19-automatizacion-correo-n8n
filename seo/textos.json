@@ -1,18 +1,26 @@
 {
   "/email-automation/": {
-    "title": "Email automation with self-hosted n8n and human approval",
-    "description": "Email triage on Gmail or Microsoft 365 with an approval queue, Zapier or Make moved to self-hosted n8n, a hardened server and monthly care."
+    "title": "Email automation with self-hosted n8n | Jeiperd",
+    "description": "Email triage on Gmail or Microsoft 365 with an approval queue, Zapier or Make moved to self-hosted n8n and a hardened server. Book a 15-min call."
   },
   "/es/automatizacion-de-correo/": {
-    "title": "Automatización de correo con n8n autoalojado y aprobación",
-    "description": "Triaje de correo en Gmail o Microsoft 365 con cola de aprobación, paso de Zapier o Make a n8n autoalojado, servidor endurecido y mantenimiento mensual."
+    "title": "Automatización de correo con n8n autoalojado | Jeiperd",
+    "description": "Triaje de correo en Gmail o Microsoft 365 con cola de aprobación, paso de Zapier o Make a n8n autoalojado y servidor endurecido. Agende 15 minutos."
   },
   "/": {
-    "title": "Email automation with self-hosted n8n and human approval",
-    "description": "Email triage on Gmail or Microsoft 365 with an approval queue, Zapier or Make moved to self-hosted n8n, a hardened server and monthly care."
+    "title": "Email automation with self-hosted n8n | Jeiperd",
+    "description": "Email triage on Gmail or Microsoft 365 with an approval queue, Zapier or Make moved to self-hosted n8n and a hardened server. Book a 15-min call."
   },
   "/es/": {
-    "title": "Automatización de correo con n8n autoalojado y aprobación",
-    "description": "Triaje de correo en Gmail o Microsoft 365 con cola de aprobación, paso de Zapier o Make a n8n autoalojado, servidor endurecido y mantenimiento mensual."
+    "title": "Automatización de correo con n8n autoalojado | Jeiperd",
+    "description": "Triaje de correo en Gmail o Microsoft 365 con cola de aprobación, paso de Zapier o Make a n8n autoalojado y servidor endurecido. Agende 15 minutos."
+  },
+  "/n8n-migration/": {
+    "title": "Zapier and Make to n8n migration | Jeiperd",
+    "description": "Up to 12 Zaps or Make scenarios rebuilt on self-hosted n8n, a hardened server in your name and a week in parallel. US$900. Book a 15-min call."
+  },
+  "/es/migracion-n8n/": {
+    "title": "Migración de Zapier y Make a n8n | Jeiperd",
+    "description": "Hasta 12 Zaps o escenarios de Make en n8n autoalojado, servidor endurecido a su nombre y una semana en paralelo. US$900. Agende 15 minutos."
   }
 }

@@ -26,9 +26,9 @@ def ratio(a, b):
     return (la + 0.05) / (lb + 0.05)
 
 
-PARES = {"texto": ("#17202a", "#f6f3ec"), "texto tarjeta": ("#17202a", "#fffdf8"), "apagado": ("#4a5360", "#fffdf8"), "apagado papel": ("#4a5360", "#f6f3ec"),
-         "enlace": ("#a12f1b", "#f6f3ec"), "enlace tarjeta": ("#a12f1b", "#fffdf8"), "ok": ("#1f6b45", "#fffdf8"), "aviso": ("#7a4f00", "#fffdf8"),
-         "insignia": ("#17202a", "#ece6da"), "botón principal": ("#f6f3ec", "#17202a"),
+PARES = {"texto": ("#17202a", "#f4f6f9"), "texto tarjeta": ("#17202a", "#ffffff"), "apagado": ("#4a5360", "#ffffff"), "apagado papel": ("#4a5360", "#f4f6f9"),
+         "enlace": ("#a12f1b", "#f4f6f9"), "enlace tarjeta": ("#a12f1b", "#ffffff"), "ok": ("#1f6b45", "#ffffff"), "aviso": ("#7a4f00", "#ffffff"),
+         "insignia": ("#17202a", "#e8ebf0"), "botón principal": ("#f4f6f9", "#17202a"),
          "héroe": ("#eef1f7", "#141c30"), "héroe apagado": ("#b9c3d6", "#141c30"), "estación apagado": ("#b9c3d6", "#1b2540"), "estación texto": ("#eef1f7", "#1b2540"),
          "estación cifra": ("#8fe3b4", "#1b2540"), "compuerta": ("#ffb3a1", "#1b2540"), "kicker": ("#ffb3a1", "#141c30"), "botón héroe": ("#141c30", "#ffb3a1"),
          "oscuro texto": ("#ebeef4", "#0f1420"), "oscuro tarjeta": ("#ebeef4", "#161d2c"), "oscuro apagado": ("#b6bfcf", "#161d2c"), "oscuro apagado fondo": ("#b6bfcf", "#0f1420"),

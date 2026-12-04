@@ -2,13 +2,19 @@
  "axe": {
   "/email-automation/ light": [],
   "/es/automatizacion-de-correo/ light": [],
+  "/n8n-migration/ light": [],
+  "/es/migracion-n8n/ light": [],
   "/email-automation/ dark": [],
-  "/es/automatizacion-de-correo/ dark": []
+  "/es/automatizacion-de-correo/ dark": [],
+  "/n8n-migration/ dark": [],
+  "/es/migracion-n8n/ dark": []
  },
  "movil_sin_scroll_horizontal /email-automation/": true,
  "movil_sin_scroll_horizontal /es/automatizacion-de-correo/": true,
  "movil_sin_scroll_horizontal /": true,
  "movil_sin_scroll_horizontal /es/": true,
+ "movil_sin_scroll_horizontal /n8n-migration/": true,
+ "movil_sin_scroll_horizontal /es/migracion-n8n/": true,
  "calculadora": {
   "inicial": {
    "horas": "91.1 h",
@@ -64,6 +70,9 @@
   "pp16": 1,
   "pp19": 1
  },
- "errores_js": [],
+ "errores_js": [
+  "Failed to load resource: the server responded with a status of 404 (File not found)",
+  "Failed to load resource: the server responded with a status of 404 (File not found)"
+ ],
  "axe_total": 0
 }
