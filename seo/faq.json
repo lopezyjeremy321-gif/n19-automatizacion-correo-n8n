@@ -23,6 +23,182 @@
     {
       "q": "Are fixes included after the email automation goes live?",
       "a": "Yes, every package includes 30 days of fixes. After that, monthly care covers patches, n8n updates tested in a lab first, a monthly restore test, error alerts and a short report; there is no lifetime support."
+    },
+    {
+      "q": "How long does it take to get email triage running after I sign?",
+      "a": "The exact timeline goes in the written proposal and is counted in business days from when you hand over access. Before anything is switched on, a baseline and the accuracy are measured on your emails, so that step is part of the timeline."
+    },
+    {
+      "q": "What permissions does the triage need on my Gmail account?",
+      "a": "Minimal permissions: read and drafts. The send permission is used only by the outbound gate, and only after a person on your team approves the message."
+    },
+    {
+      "q": "Does the email automation work with Microsoft 365 Outlook instead of Gmail?",
+      "a": "Yes, the triage is set up on a Gmail or a Microsoft 365 mailbox, with the same minimal read and draft permissions in both cases."
+    },
+    {
+      "q": "What do I need to provide before the setup can start?",
+      "a": "Minimal-permission access to the mailbox, the server and backup storage accounts in your name, your knowledge base (FAQ, prices, policies), one week of sample emails and a person with authority to approve."
+    },
+    {
+      "q": "Which categories does the AI sort my incoming emails into?",
+      "a": "Sales, support, billing, spam and urgent. Anything that does not clearly fit is marked as uncertain and goes to a person instead of getting a draft."
+    },
+    {
+      "q": "How do I find out there are reply drafts waiting for my approval?",
+      "a": "The approval queue notifies you on Slack, Telegram or email, whichever you prefer. From there each draft is approved, edited or rejected."
+    },
+    {
+      "q": "Is there a record of who approved each reply that went out?",
+      "a": "Yes. The system stores who approved, when and the exact approved text. By default that log is kept for 12 months in the n8n database on your server, or for as long as you ask."
+    },
+    {
+      "q": "What happens when I reject a draft in the approval queue?",
+      "a": "Nothing goes out. Rejecting blocks the send, and that is checked in the acceptance tests together with the attempt to send without approval."
+    },
+    {
+      "q": "Do internal alerts to my team on Slack also need approval?",
+      "a": "Not necessarily. Internal alerts, for example to Slack or Telegram, can go out without approval if you list them in writing in the proposal; anything going to third parties always goes through the queue."
+    },
+    {
+      "q": "Can I ask for a specific workflow to send without human approval?",
+      "a": "Only with a written request naming that workflow, and I can decline. If you switch it off yourself, you take on the consequences of those sends under the contract."
+    },
+    {
+      "q": "If I choose Claude for triage, does the text of my emails leave my server?",
+      "a": "Yes: the email text is sent to Anthropic to classify it and write the draft, using your own account and key and under its data terms. If you do not want that, the local classifier keeps emails in, but hands more of them to a person."
+    },
+    {
+      "q": "What size VPS do I need for self-hosted n8n and what does it cost?",
+      "a": "A VPS with 2 vCPU and 4 GB usually covers fewer than 50,000 executions a month and usually costs about US$6 to 12 a month; it is checked against your real volume before deciding."
+    },
+    {
+      "q": "I have more than 12 Zaps in Zapier, are they covered by the n8n migration package?",
+      "a": "The published package covers up to 12 rebuilt and tested workflows. A larger scope would have to be agreed in the written proposal before starting."
+    },
+    {
+      "q": "Can I cancel my Zapier or Make plan on the day of the migration?",
+      "a": "Better not. Zapier or Make and n8n run side by side for 7 days, and you cancel your old plan only after accepting that the new workflows work."
+    },
+    {
+      "q": "What happens if a workflow migrated to n8n fails during the parallel week?",
+      "a": "The rollback plan kicks in: the original workflow is still running in Zapier or Make while the n8n one gets fixed, because nothing is switched off before acceptance."
+    },
+    {
+      "q": "How do you check that each workflow rebuilt in n8n does the same as the original?",
+      "a": "Each migrated workflow passes its own test with test data, based on an inventory with node-by-node equivalents. If the workflow sends anything to third parties, it must also show it does not send without approval."
+    },
+    {
+      "q": "Why don't you host n8n for several clients on your own server?",
+      "a": "Because of n8n's Sustainable Use License: it is used as each client's own instance for internal purposes, so I do not host or resell access to n8n."
+    },
+    {
+      "q": "Why isn't n8n exposed directly to the internet on my server?",
+      "a": "Because n8n listens only on Docker's internal network, with Caddy in front handling HTTPS and HSTS. The firewall only leaves ports 22, 80 and 443 open."
+    },
+    {
+      "q": "What happens if I lose the n8n encryption key?",
+      "a": "Without the n8n encryption key, the credentials stored in a backup cannot be decrypted. That is why one is generated per client and also kept outside the server."
+    },
+    {
+      "q": "Who keeps the key to restore the encrypted backups?",
+      "a": "You do. Backups are encrypted with age and the server only holds the public key; the client keeps the private key, for example in a password manager or on paper in a safe."
+    },
+    {
+      "q": "How often is the n8n backup made and how long is it kept?",
+      "a": "Every day the Postgres dump with the n8n data is encrypted and uploaded to external storage in your name, with 30 days of retention."
+    },
+    {
+      "q": "How do I know my server backup can actually be restored?",
+      "a": "Because it gets tested: on delivery day and then every month the latest backup is downloaded, decrypted, restored into a throwaway Postgres and the workflows are counted. A backup that was never restored does not count."
+    },
+    {
+      "q": "Does n8n update itself to the newest version?",
+      "a": "No. n8n runs on a pinned version and is updated on purpose: release notes are read, workflows are tested in a lab, a backup is taken first and the tests are repeated, never on a Friday."
+    },
+    {
+      "q": "What is the difference between the Essential and Standard maintenance plans?",
+      "a": "Standard updates n8n when needed instead of quarterly, includes a full report, rechecks triage accuracy on a new sample, includes 3 hours of changes instead of 1 and answers incidents in 1 business day instead of 2."
+    },
+    {
+      "q": "What does the Complete maintenance plan add over Standard?",
+      "a": "It raises change hours from 3 to 6 a month and covers 2 triaged mailboxes instead of 1. The rest, such as the monthly restore test and the 1 business day response, is the same."
+    },
+    {
+      "q": "What is in the monthly automation maintenance report?",
+      "a": "Emails processed, the share of drafts approved without changes, estimated time and errors. On Essential it is a short report, and on Standard and Complete it is the full one."
+    },
+    {
+      "q": "How is my server checked every month to confirm it is still configured correctly?",
+      "a": "With a read-only audit script that checks SSH without root or passwords, a firewall with only 22, 80 and 443, fail2ban, automatic updates, n8n not exposed and a backup from the last 26 hours."
+    },
+    {
+      "q": "How do I cancel the monthly n8n maintenance plan?",
+      "a": "With 30 days' notice. Months already started are not refunded, and the servers, accounts and keys stay yours."
+    },
+    {
+      "q": "Do I get my deposit back if I cancel before the work starts?",
+      "a": "Yes, you get back what you paid minus payment processor fees. Once work has started, the work done up to that day is charged."
+    },
+    {
+      "q": "How do I pay for the service, and do I get an invoice?",
+      "a": "Payment goes through Creem, which acts as merchant of record and handles taxes and invoices. Anything marked 50% deposit is paid in two parts: at the start and on delivery."
+    },
+    {
+      "q": "What gets measured in the baseline before email triage is switched on?",
+      "a": "Using one week of real emails, it measures how many emails arrive and how much time they take to handle today. That gives a later comparison with your own data instead of assumptions."
+    },
+    {
+      "q": "What happens if I am not happy with the accuracy measured on my emails?",
+      "a": "The triage is not switched on. I report accuracy on a sample the system had not seen, split into correct, handed to a person and error, and it only goes live if you accept that figure."
+    },
+    {
+      "q": "Are the savings calculator figures part of what I am buying?",
+      "a": "No. They are estimates built on assumptions you can change, each marked as demo, measured in demo or assumption. What is agreed gets measured on your emails in the baseline."
+    },
+    {
+      "q": "What does the calculator say if I only want the migration and my Zapier bill is around 40 dollars?",
+      "a": "That it does not pay off: migration alone, with a US$40 bill and US$150 maintenance, comes out negative, and the calculator shows exactly that."
+    },
+    {
+      "q": "How much review time does triage save compared with answering each email by hand?",
+      "a": "In the demo with 150 fictional emails, estimated review time dropped from 375 to about 64 minutes using published assumptions. It is an estimate, not a client measurement; your inbox gets measured separately."
+    },
+    {
+      "q": "Do the AI-written drafts use my own prices and policies?",
+      "a": "Yes, they are written in your tone and cite your knowledge base: FAQ, prices and policies. You decide and approve the final content."
+    },
+    {
+      "q": "Do you keep a copy of my emails on your computer?",
+      "a": "No, emails stay in your Gmail or Microsoft 365. The only exception is an anonymized sample, with no names, phone numbers or addresses, used to measure accuracy, which is deleted after acceptance and confirmed in writing."
+    },
+    {
+      "q": "Where are the passwords and credentials for my services stored?",
+      "a": "In the n8n credential manager, encrypted with your key, or in your password manager. Never in repositories, emails or chats."
+    },
+    {
+      "q": "What happens to my access and data when the contract ends?",
+      "a": "I revoke my access, hand over the documentation of each workflow and where the backups are, the private restore key stays only with you, and I confirm in writing that any data I held was deleted."
+    },
+    {
+      "q": "What do you do if you detect unauthorized access to my n8n server?",
+      "a": "I notify you within 24 hours with whatever is known at that point."
+    },
+    {
+      "q": "Does hardening the VPS make my server impossible to hack?",
+      "a": "No. Hardening reduces known risks, but it does not make a server invulnerable or replace a formal security audit."
+    },
+    {
+      "q": "Does this service help with my company's data protection rules?",
+      "a": "You get a data handling note stating what is stored, where, for how long and who can access it, but the service does not ensure compliance with any rule. This is not legal advice; decide with your advisor."
+    },
+    {
+      "q": "Who owns the n8n workflows you build for my company?",
+      "a": "You do, once paid. My generic tools, such as scripts and templates, stay mine and are published under the MIT license."
+    },
+    {
+      "q": "Can I see a demo of the email triage before buying?",
+      "a": "Yes: the public PP16 demo shows triage with human approval and PP19 shows the Zapier to n8n move. They use fictional companies and emails, not real clients."
     }
   ],
   "/es/": [
@@ -49,6 +225,182 @@
     {
       "q": "¿Las correcciones están incluidas cuando la automatización de correo ya funciona?",
       "a": "Sí, todos los paquetes incluyen 30 días de corrección. Después, el mantenimiento mensual cubre parches, actualizaciones de n8n probadas antes en un laboratorio, una prueba de restauración al mes, alertas de error y un informe breve; no hay soporte de por vida."
+    },
+    {
+      "q": "¿Cuánto tarda en estar funcionando el triaje de correo desde que firmo?",
+      "a": "El plazo exacto va en la propuesta escrita y se cuenta en días hábiles desde que usted entrega los accesos. Antes de activar nada se mide una línea base y la exactitud con sus correos, así que ese paso forma parte del plazo."
+    },
+    {
+      "q": "¿Qué permisos necesita el triaje sobre mi cuenta de Gmail?",
+      "a": "Permisos mínimos: lectura y borradores. El permiso de envío solo lo usa la puerta de salida, y solo después de que una persona de su equipo aprueba el mensaje."
+    },
+    {
+      "q": "¿Funciona la automatización de correo con Outlook de Microsoft 365 en vez de Gmail?",
+      "a": "Sí, el triaje se instala en un buzón de Gmail o de Microsoft 365, con los mismos permisos mínimos de lectura y borradores en ambos casos."
+    },
+    {
+      "q": "¿Qué tengo que entregar para que empiece la instalación?",
+      "a": "Acceso de permisos mínimos al correo, la cuenta del servidor y del almacenamiento de copias a su nombre, su base de conocimiento (respuestas frecuentes, precios, políticas), una semana de correos de ejemplo y una persona con autoridad para aprobar."
+    },
+    {
+      "q": "¿En qué categorías clasifica la IA mis correos entrantes?",
+      "a": "Ventas, soporte, facturación, spam y urgente. Lo que no encaja con claridad se marca como «incierto» y pasa a una persona en lugar de recibir un borrador."
+    },
+    {
+      "q": "¿Cómo me entero de que hay borradores de respuesta esperando mi aprobación?",
+      "a": "La cola de aprobación avisa por Slack, Telegram o correo, según prefiera. Desde ahí cada borrador se aprueba, se edita o se rechaza."
+    },
+    {
+      "q": "¿Queda registrado quién aprobó cada respuesta que salió?",
+      "a": "Sí. El sistema guarda quién aprobó, cuándo y el texto exacto aprobado. Por defecto ese registro se conserva 12 meses en la base de datos de n8n de su servidor, o el tiempo que usted pida."
+    },
+    {
+      "q": "¿Qué pasa cuando rechazo un borrador en la cola de aprobación?",
+      "a": "No sale nada. Rechazar bloquea el envío, y eso se comprueba en las pruebas de aceptación junto con el intento de enviar sin aprobar."
+    },
+    {
+      "q": "¿Los avisos internos a mi equipo en Slack también necesitan aprobación?",
+      "a": "No necesariamente. Las alertas internas, por ejemplo a Slack o Telegram, pueden salir sin aprobación si usted las enumera por escrito en la propuesta; lo que va a terceros siempre pasa por la cola."
+    },
+    {
+      "q": "¿Puedo pedir que un flujo concreto envíe sin pasar por la aprobación humana?",
+      "a": "Solo con una petición escrita que nombre ese flujo, y puedo negarme. Si usted la desactiva por su cuenta, asume las consecuencias de esos envíos según el contrato."
+    },
+    {
+      "q": "Si elijo Claude para el triaje, ¿el texto de mis correos sale de mi servidor?",
+      "a": "Sí: el texto del correo se envía a Anthropic para clasificarlo y redactar el borrador, con su propia cuenta y clave y según sus condiciones de datos. Si no lo quiere, el clasificador local no saca los correos, pero pasa más a una persona."
+    },
+    {
+      "q": "¿Qué tamaño de VPS necesito para correr n8n autoalojado y cuánto cuesta?",
+      "a": "Un VPS de 2 vCPU y 4 GB suele bastar para menos de 50.000 ejecuciones al mes y suele costar entre 6 y 12 US$ al mes; se mide con su volumen real antes de decidir."
+    },
+    {
+      "q": "Tengo más de 12 Zaps en Zapier, ¿entran en el paquete de migración a n8n?",
+      "a": "El paquete publicado cubre hasta 12 flujos reconstruidos y probados. Un alcance mayor tendría que acordarse en la propuesta escrita antes de empezar."
+    },
+    {
+      "q": "¿Puedo cancelar mi plan de Zapier o Make el mismo día de la migración?",
+      "a": "Mejor no. Zapier o Make y n8n conviven 7 días en paralelo, y usted cancela su plan anterior solo después de aceptar que los flujos nuevos funcionan."
+    },
+    {
+      "q": "¿Qué pasa si un flujo migrado a n8n falla durante la semana en paralelo?",
+      "a": "Se usa el plan de vuelta atrás: el flujo original sigue activo en Zapier o Make mientras se corrige el de n8n, porque nada se apaga antes de la aceptación."
+    },
+    {
+      "q": "¿Cómo se comprueba que cada flujo reconstruido en n8n hace lo mismo que el original?",
+      "a": "Cada flujo migrado pasa su prueba con datos de prueba, a partir de un inventario con equivalencias nodo por nodo. Si el flujo envía algo a terceros, además tiene que demostrar que sin aprobación no envía."
+    },
+    {
+      "q": "¿Por qué no alojas n8n de varios clientes en tu propio servidor?",
+      "a": "Por la licencia Sustainable Use de n8n: se usa como instancia propia de cada cliente para sus fines internos, así que no alojo ni revendo acceso a n8n."
+    },
+    {
+      "q": "¿Por qué n8n no queda abierto directamente a internet en mi servidor?",
+      "a": "Porque n8n escucha solo en la red interna de Docker y delante va Caddy con HTTPS y HSTS. El firewall solo deja abiertos los puertos 22, 80 y 443."
+    },
+    {
+      "q": "¿Qué pasa si pierdo la clave de cifrado de n8n?",
+      "a": "Sin la clave de cifrado de n8n, las credenciales guardadas en una copia no se pueden descifrar. Por eso se genera una por cliente y se guarda también fuera del servidor."
+    },
+    {
+      "q": "¿Quién guarda la clave para restaurar las copias de seguridad cifradas?",
+      "a": "Usted. Las copias se cifran con age y el servidor solo tiene la clave pública; la privada la guarda el cliente, por ejemplo en su gestor de contraseñas o en papel en una caja fuerte."
+    },
+    {
+      "q": "¿Cada cuánto se hace la copia de seguridad de n8n y cuánto tiempo se guarda?",
+      "a": "Cada día se vuelca Postgres con los datos de n8n, se cifra y se sube a un almacenamiento externo a su nombre, con una retención de 30 días."
+    },
+    {
+      "q": "¿Cómo sé que la copia de seguridad de mi servidor de verdad se puede restaurar?",
+      "a": "Porque se prueba: el día de la entrega y luego cada mes se descarga la última copia, se descifra, se restaura en un Postgres desechable y se cuentan los flujos. Una copia que nunca se restauró no cuenta como copia."
+    },
+    {
+      "q": "¿n8n se actualiza solo a la versión más nueva?",
+      "a": "No. n8n va con versión fija y se actualiza a propósito: se leen las notas de versión, se prueban los flujos en un laboratorio, se hace copia antes y se repiten las pruebas, nunca en viernes."
+    },
+    {
+      "q": "¿Qué diferencia hay entre el mantenimiento Esencial y el Estándar?",
+      "a": "Estándar actualiza n8n cuando hace falta en vez de cada trimestre, trae informe completo, revisa la exactitud del triaje con una muestra nueva, incluye 3 horas de cambios en vez de 1 y responde incidencias en 1 día hábil en vez de 2."
+    },
+    {
+      "q": "¿Qué añade el plan Completo de mantenimiento frente al Estándar?",
+      "a": "Sube las horas de cambios de 3 a 6 al mes y cubre 2 buzones con triaje en vez de 1. El resto, como la prueba de restauración mensual y la respuesta en 1 día hábil, es igual."
+    },
+    {
+      "q": "¿Qué trae el informe mensual del mantenimiento de la automatización?",
+      "a": "Correos procesados, porcentaje de borradores aprobados sin cambios, tiempo estimado y errores. En el plan Esencial es un informe corto y en Estándar y Completo es completo."
+    },
+    {
+      "q": "¿Cómo se revisa cada mes que mi servidor sigue bien configurado?",
+      "a": "Con un script de auditoría de solo lectura que comprueba SSH sin root ni contraseñas, firewall con solo 22, 80 y 443, fail2ban, actualizaciones automáticas, n8n no expuesto y una copia de las últimas 26 horas."
+    },
+    {
+      "q": "¿Cómo cancelo el plan mensual de mantenimiento de n8n?",
+      "a": "Con 30 días de aviso. Los meses ya empezados no se reembolsan, y los servidores, cuentas y claves siguen siendo suyos."
+    },
+    {
+      "q": "¿Me devuelven el anticipo si cancelo antes de que empiece el trabajo?",
+      "a": "Sí, se devuelve lo pagado menos las comisiones del procesador de pago. Una vez empezado, se cobra el trabajo hecho hasta ese día."
+    },
+    {
+      "q": "¿Cómo se paga el servicio y emiten factura?",
+      "a": "El pago se hace con Creem, que actúa como comerciante registrado y se ocupa de impuestos y facturas. Lo marcado como 50% deposit se paga en dos partes: al empezar y a la entrega."
+    },
+    {
+      "q": "¿Qué se mide en la línea base antes de activar el triaje de correo?",
+      "a": "Con correos reales de una semana se mide cuántos correos llegan y cuánto tiempo cuesta hoy atenderlos. Sirve para comparar después con datos suyos y no con supuestos."
+    },
+    {
+      "q": "¿Qué pasa si la exactitud medida con mis correos no me convence?",
+      "a": "El triaje no se activa. Le informo la exactitud en una muestra que el sistema no vio antes, con el desglose correcto, pasó a una persona y error, y solo se enciende si usted acepta esa cifra."
+    },
+    {
+      "q": "¿Las cifras de la calculadora de ahorro forman parte de lo que contrato?",
+      "a": "No. Son estimaciones con supuestos que usted puede cambiar, marcadas como demo, medido en demo o supuesto. Lo pactado se mide con sus correos en la línea base."
+    },
+    {
+      "q": "¿Qué dice la calculadora si solo quiero migrar y mi factura de Zapier ronda los 40 dólares?",
+      "a": "Que no conviene: solo la migración, con una factura de 40 US$ y mantenimiento de 150 US$, sale en contra, y la calculadora lo muestra así."
+    },
+    {
+      "q": "¿Cuánto tiempo de revisión ahorra el triaje frente a contestar cada correo a mano?",
+      "a": "En la demo con 150 correos ficticios, la revisión estimada bajó de 375 a unos 64 minutos con supuestos publicados. Es una estimación, no una medición en un cliente; en su bandeja se mide aparte."
+    },
+    {
+      "q": "¿Los borradores que redacta la IA usan mis precios y mis políticas?",
+      "a": "Sí, se redactan con su tono y citan su base de conocimiento: respuestas frecuentes, precios y políticas. El contenido final lo decide y aprueba usted."
+    },
+    {
+      "q": "¿Guardas una copia de mis correos en tu computadora?",
+      "a": "No, los correos se quedan en su Gmail o Microsoft 365. La única excepción es una muestra anonimizada, sin nombres, teléfonos ni direcciones, para medir la exactitud, que se borra tras la aceptación y lo confirmo por escrito."
+    },
+    {
+      "q": "¿Dónde quedan guardadas las contraseñas y credenciales de mis servicios?",
+      "a": "En el gestor de credenciales de n8n, cifradas con su clave, o en su gestor de contraseñas. Nunca en repositorios, correos ni chats."
+    },
+    {
+      "q": "¿Qué pasa con mis accesos y datos cuando termina el contrato?",
+      "a": "Revoco mis accesos, entrego la documentación de cada flujo y dónde están las copias, la clave privada de restauración queda solo en sus manos, y confirmo por escrito el borrado de cualquier dato en mi poder."
+    },
+    {
+      "q": "¿Qué haces si detectas un acceso indebido a mi servidor de n8n?",
+      "a": "Le aviso en menos de 24 horas con lo que se sepa en ese momento."
+    },
+    {
+      "q": "¿El endurecimiento del VPS hace que mi servidor no se pueda hackear?",
+      "a": "No. El endurecimiento reduce riesgos conocidos, pero no hace invulnerable un servidor ni sustituye una auditoría de seguridad formal."
+    },
+    {
+      "q": "¿Este servicio me ayuda con las normas de protección de datos de mi empresa?",
+      "a": "Le entrego una nota de tratamiento de datos que dice qué se guarda, dónde, cuánto tiempo y quién accede, pero el servicio no asegura el cumplimiento de ninguna norma. Esto no es asesoría legal; decida con su asesor."
+    },
+    {
+      "q": "¿De quién son los flujos de n8n que construyes para mi empresa?",
+      "a": "Suyos al pagar. Mis herramientas genéricas, como scripts y plantillas, siguen siendo mías y se publican con licencia MIT."
+    },
+    {
+      "q": "¿Puedo ver una demo del triaje de correo antes de contratar?",
+      "a": "Sí: la demo pública PP16 muestra el triaje con aprobación humana y la PP19 el paso de Zapier a n8n. Usan empresas y correos ficticios, no clientes reales."
     }
   ]
 }
